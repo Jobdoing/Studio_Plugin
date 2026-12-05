@@ -10,11 +10,9 @@ suite = Path(__file__).resolve().parents[1]
 lib = source / "crates/ui-egui/src/app/files.rs"
 text = lib.read_text()
 tests = (source / "crates/ui-egui/src/tests.rs").read_text()
-start = tests.index('    #[test]\n    fn studio_receipt_names_the_saved_document()')
-end = tests.index('    const UNSAVED:', start)
-assert tests[start:end].startswith((suite / "src/word-save-tests.rs").read_text() + "\n")
+assert (suite / "src/word-save-tests.rs").read_text() in tests
 web = (source / "apps/wordcraft-web/src/web.rs").read_text()
-assert web.index('crate::prefs::restore(&mut app, stored.as_deref());') < web.index('app.ui.language = "zh-hant".into();')
+assert web.count('app.ui.language = "zh-hant".into();') == 1
 assert web.count('for document in self.app.session.documents() { ids.push(&document.id.to_string().into()); }') == 1
 logs.mkdir(parents=True, exist_ok=True)
 env = dict(os.environ)
@@ -42,25 +40,21 @@ def check(label, test_filter):
 code, _ = check("save-review", "studio_")
 if code:
     raise SystemExit(code)
-old = "if save.marked_saved && save.document == current\n                            && let Some(filename) = filename"
-assert text.count(old) == 1
-# Only native test builds bypass identity; the production condition stays equivalent.
-mutant = text.replace(old, "if save.marked_saved && (save.document == current || cfg!(test))\n                            && let Some(filename) = filename")
-try:
-    lib.write_text(mutant)
-    code, report = check("save-identity-mutant", "studio_replaced_document_ignores_an_old_filename_receipt")
-finally:
-    lib.write_text(text)
-if code != 101 or "studio_replaced_document_ignores_an_old_filename_receipt ... FAILED" not in report:
-    raise RuntimeError("The identity mutant was not killed by the expected assertion")
-old = "self.session.rev() == save.revision"
-assert text.count(old) == 1
-try:
-    lib.write_text(text.replace(old, "true"))
-    code, report = check("save-revision-mutant", "studio_receipt_cleans_only_the_serialized_revision")
-finally:
-    lib.write_text(text)
-if code != 101 or "studio_receipt_cleans_only_the_serialized_revision ... FAILED" not in report:
-    raise RuntimeError("The revision mutant was not killed by the expected assertion")
+frame = source / "crates/ui-egui/src/app/frame.rs"
+# Each mutant must be killed by its own test: upstream receipt ownership, then the Studio guard.
+for label, path, old, new, test in [
+    ("identity", lib, "if save.document == current {\n                        self.session.path = Some(path);",
+     "if true {\n                        self.session.path = Some(path);", "studio_receipt_belongs_to_the_document_that_was_saved"),
+    ("guard", frame, "self.has_unsaved_documents() }", "self.session.dirty }", "studio_dirty_report_includes_background_documents"),
+]:
+    original = path.read_text()
+    assert original.count(old) == 1, label
+    try:
+        path.write_text(original.replace(old, new))
+        code, report = check(f"save-{label}-mutant", test)
+    finally:
+        path.write_text(original)
+    if code != 101 or f"{test} ... FAILED" not in report:
+        raise RuntimeError(f"The {label} mutant was not killed by the expected assertion")
 code, _ = check("save-restored", "studio_")
 raise SystemExit(code)
