@@ -55,8 +55,20 @@ replace_once('''                    let files: Arc<dyn Files> =
 # The Studio interface is always Traditional Chinese, fonts' script coverage included.
 replace_once('Lang::from_pref(&settings.lock().get().language);', 'Lang::from_pref("zh-hant");')
 replace_once('                    app.autosave = false;', '                    app.autosave = false;\n                    app.ui.language = "zh-hant".into();')
+# No missing-font download box: the page cannot follow its download links.
+replace_once('                    app.tell_about_font_downloads();\n', '')
+# List WordCraft's own and the user's fonts in the font box, again whenever they change.
+replace_once('        self.app.logic(ctx);\n', '        wordcraft_ui_egui::studio_fonts::sync(&mut self.listed_fonts);\n        self.app.logic(ctx);\n')
+replace_once('    author: Option<crate::prefs::HostAuthor>,\n}', '    author: Option<crate::prefs::HostAuthor>,\n    listed_fonts: Option<u64>,\n}')
+replace_once('WebShell { app, sender, messages, settings, author }', 'WebShell { app, sender, messages, settings, author, listed_fonts: None }')
 web.write_text(text)
 shutil.copyfile(suite / "src/word-files.rs", web.parent / "studio_files.rs")
+lib = source / "crates/ui-egui/src/lib.rs"
+lib_text = lib.read_text()
+if lib_text.count("pub mod a11y;\n") != 1:
+    raise RuntimeError("Upstream UI modules changed")
+lib.write_text(lib_text.replace("pub mod a11y;\n", "pub mod a11y;\npub mod studio_fonts;\n"))
+shutil.copyfile(suite / "src/word-fonts.rs", source / "crates/ui-egui/src/studio_fonts.rs")
 fonts = source / "crates/fonts/build.rs"
 font_source = fonts.read_text()
 old = 'if wasm && !small_ui_face {'
