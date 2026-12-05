@@ -20,6 +20,8 @@ while todo:
     todo.extend(dep["pkg"] for dep in nodes[key]["deps"] if any(kind["kind"] != "dev" for kind in dep["dep_kinds"]))
 output = Path(output)
 inventory, missing = [], []
+# Crates whose published manifest names no repository; the archive still pins the exact revision.
+unlisted_repositories = {("zune-inflate", "0.2.54"): "https://github.com/etemesi254/zune-image"}
 upstream_texts = {}
 for row in data["packages"]:
     if row["id"] not in reachable:
@@ -43,7 +45,7 @@ for row in data["packages"]:
         # Some published crates omit their repository-root license. Fetch only the
         # exact revision recorded in the crate archive, never an unpinned main.
         vcs_file = source / ".cargo_vcs_info.json"
-        repository = row["repository"] or ""
+        repository = row["repository"] or unlisted_repositories.get((row["name"], row["version"]), "")
         match = re.fullmatch(r"https://github.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(?:/.*)?", repository)
         revision = json.loads(vcs_file.read_text())["git"]["sha1"] if vcs_file.exists() else ""
         if not match or not re.fullmatch(r"[a-f0-9]{40}", revision):
@@ -52,7 +54,7 @@ for row in data["packages"]:
         key = (match[1].removesuffix(".git"), revision)
         if key not in upstream_texts:
             texts = {}
-            for name in ("LICENSE", "LICENSE.txt", "LICENSE.md", "LICENSE-MIT", "LICENSE-APACHE", "LICENSE-MIT.txt", "LICENSE-APACHE.txt", "COPYING"):
+            for name in ("LICENSE", "LICENSE.txt", "LICENSE.md", "LICENSE-MIT", "LICENSE-APACHE", "LICENSE-MIT.txt", "LICENSE-APACHE.txt", "LICENSE-ZLIB", "COPYING"):
                 url = f"https://raw.githubusercontent.com/{key[0]}/{revision}/{name}"
                 try:
                     with urllib.request.urlopen(url, timeout=30) as response:
