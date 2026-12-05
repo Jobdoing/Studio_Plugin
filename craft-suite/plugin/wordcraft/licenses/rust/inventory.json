@@ -74,6 +74,17 @@
     "source_url": "https://crates.io/api/v1/crates/alloc-no-stdlib/2.0.4/download"
   },
   {
+    "name": "alloc-no-stdlib",
+    "version": "3.0.0",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/dropbox/rust-alloc-no-stdlib",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/alloc-no-stdlib/3.0.0/download"
+  },
+  {
     "name": "alloc-stdlib",
     "version": "0.2.4",
     "license": "BSD-3-Clause",
@@ -84,6 +95,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/alloc-stdlib/0.2.4/download"
+  },
+  {
+    "name": "alloc-stdlib",
+    "version": "0.3.0",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/dropbox/rust-alloc-no-stdlib",
+    "revision": "0a81fd6928ea3b33c8cd484aa4575d50ffb98012",
+    "texts": [
+      "LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/alloc-stdlib/0.3.0/download"
   },
   {
     "name": "arrayref",
@@ -121,6 +144,30 @@
     "source_url": "https://crates.io/api/v1/crates/autocfg/1.5.1/download"
   },
   {
+    "name": "aws-lc-rs",
+    "version": "1.18.2",
+    "license": "ISC AND (Apache-2.0 OR ISC)",
+    "repository": "https://github.com/aws/aws-lc-rs",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/aws-lc-rs/1.18.2/download"
+  },
+  {
+    "name": "aws-lc-sys",
+    "version": "0.46.0",
+    "license": "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)",
+    "repository": "https://github.com/aws/aws-lc-rs",
+    "texts": [
+      "000-LICENSE",
+      "001-LICENSE",
+      "002-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/aws-lc-sys/0.46.0/download"
+  },
+  {
     "name": "base64",
     "version": "0.22.1",
     "license": "MIT OR Apache-2.0",
@@ -143,6 +190,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/base64/0.23.1/download"
+  },
+  {
+    "name": "base64ct",
+    "version": "1.8.3",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/base64ct/1.8.3/download"
   },
   {
     "name": "bit-set",
@@ -169,6 +228,30 @@
     "source_url": "https://crates.io/api/v1/crates/bit-vec/0.9.1/download"
   },
   {
+    "name": "bit_field",
+    "version": "0.10.4",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/phil-opp/rust-bit-field",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/bit_field/0.10.4/download"
+  },
+  {
+    "name": "bitflags",
+    "version": "1.3.2",
+    "license": "MIT/Apache-2.0",
+    "repository": "https://github.com/bitflags/bitflags",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/bitflags/1.3.2/download"
+  },
+  {
     "name": "bitflags",
     "version": "2.13.2",
     "license": "MIT OR Apache-2.0",
@@ -179,6 +262,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/bitflags/2.13.2/download"
+  },
+  {
+    "name": "block-buffer",
+    "version": "0.10.4",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/utils",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/block-buffer/0.10.4/download"
   },
   {
     "name": "block-buffer",
@@ -193,6 +288,18 @@
     "source_url": "https://crates.io/api/v1/crates/block-buffer/0.12.1/download"
   },
   {
+    "name": "brotli",
+    "version": "9.1.3",
+    "license": "BSD-3-Clause AND MIT",
+    "repository": "https://github.com/dropbox/rust-brotli",
+    "texts": [
+      "000-LICENSE.MIT",
+      "001-LICENSE.BSD-3-Clause"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/brotli/9.1.3/download"
+  },
+  {
     "name": "brotli-decompressor",
     "version": "5.0.3",
     "license": "BSD-3-Clause/MIT",
@@ -202,6 +309,17 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/brotli-decompressor/5.0.3/download"
+  },
+  {
+    "name": "brotli-decompressor",
+    "version": "6.3.1",
+    "license": "BSD-3-Clause/MIT",
+    "repository": "https://github.com/dropbox/rust-brotli-decompressor",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/brotli-decompressor/6.3.1/download"
   },
   {
     "name": "bumpalo",
@@ -265,15 +383,27 @@
     "source_url": "https://crates.io/api/v1/crates/bytes/1.12.1/download"
   },
   {
-    "name": "cfb",
-    "version": "0.15.0",
-    "license": "MIT",
-    "repository": "https://github.com/mdsteele/rust-cfb",
+    "name": "calendrical_calculations",
+    "version": "0.2.4",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/unicode-org/icu4x",
     "texts": [
       "000-LICENSE"
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/cfb/0.15.0/download"
+    "source_url": "https://crates.io/api/v1/crates/calendrical_calculations/0.2.4/download"
+  },
+  {
+    "name": "cc",
+    "version": "1.6.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cc-rs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/cc/1.6.0/download"
   },
   {
     "name": "cfg-if",
@@ -336,6 +466,18 @@
     "source_url": "https://crates.io/api/v1/crates/cipher/0.5.2/download"
   },
   {
+    "name": "cmake",
+    "version": "0.1.58",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cmake-rs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/cmake/0.1.58/download"
+  },
+  {
     "name": "cmov",
     "version": "0.5.4",
     "license": "Apache-2.0 OR MIT",
@@ -395,6 +537,18 @@
   },
   {
     "name": "const-oid",
+    "version": "0.9.6",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/const-oid",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/const-oid/0.9.6/download"
+  },
+  {
+    "name": "const-oid",
     "version": "0.10.2",
     "license": "Apache-2.0 OR MIT",
     "repository": "https://github.com/RustCrypto/formats",
@@ -404,6 +558,17 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/const-oid/0.10.2/download"
+  },
+  {
+    "name": "core_maths",
+    "version": "0.1.1",
+    "license": "MIT",
+    "repository": "https://github.com/robertbastian/core_maths",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/core_maths/0.1.1/download"
   },
   {
     "name": "cpubits",
@@ -416,6 +581,325 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/cpubits/0.1.1/download"
+  },
+  {
+    "name": "craft",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-atomic",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-automation",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-behavior",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-browse",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-cfb",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-cloud-ui",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-cms",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-codepage",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-color",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-color-ui",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-control",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-dds",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-dialogs",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-doc-binary",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-docpath",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-docx",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-draw",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-drawingml",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-flow",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-font-catalog",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-font-manager",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-font-store",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-font-subset",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT",
+      "004-OFL.txt",
+      "005-OFL.txt",
+      "006-OFL.txt",
+      "007-OFL.txt",
+      "008-OFL.txt",
+      "009-OFL.txt",
+      "010-OFL.txt"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "craft-fonts-build",
@@ -432,7 +916,46 @@
       "006-OFL.txt",
       "007-OFL.txt"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0#92d392cff132eaf53e13afff77f38b5c11b73aa0"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-gpu",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-host",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-html",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "craft-i18n",
@@ -445,7 +968,212 @@
       "002-NOTICE",
       "003-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0#92d392cff132eaf53e13afff77f38b5c11b73aa0"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-image-codecs",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-NOTICE"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-imaging",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-jpeg",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-keymap",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-latex",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-markdown",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-math",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-menu",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-metadata",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-metafile",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-mime",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-odf",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-ods",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-offcrypto",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-opc",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-pages",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "craft-pdf",
@@ -458,7 +1186,32 @@
       "002-NOTICE",
       "003-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-platform",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-NOTICE",
+      "002-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-print",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "craft-proof",
@@ -471,7 +1224,190 @@
       "002-NOTICE",
       "003-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=01315d9c92b5b0e69082d35ca56099461a1efd45#01315d9c92b5b0e69082d35ca56099461a1efd45"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-quit",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-review",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-rtf",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-settings",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-sheet",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-svg",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-table",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-text",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT",
+      "004-LICENSE-SCOWL.txt"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-theme",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-theme-store",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-tiff",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-time",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-timeline",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-tracked",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "craft-ui",
@@ -484,7 +1420,126 @@
       "002-NOTICE",
       "003-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0#92d392cff132eaf53e13afff77f38b5c11b73aa0"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-ui-canvas",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-ui-contract",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT",
+      "004-ATTRIBUTION.md",
+      "005-OFL.txt",
+      "006-LICENSE",
+      "007-LICENSE",
+      "008-LICENSE",
+      "009-LICENSE"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-ui-macros",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-ui-panels",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-ui-patterns",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-ui-shell",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT",
+      "004-notices.rs"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-ui-widgets",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT",
+      "004-stories.rs",
+      "005-notice.rs",
+      "006-center.rs",
+      "007-mod.rs",
+      "008-toasts.rs",
+      "009-words.rs",
+      "010-settings.rs",
+      "011-notices.rs"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-update",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "craft-web-api",
@@ -497,7 +1552,7 @@
       "002-NOTICE",
       "003-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=fd5e2feff6ea25bed371a99cc732b3968d621505#fd5e2feff6ea25bed371a99cc732b3968d621505"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "craft-web-host",
@@ -510,7 +1565,7 @@
       "002-NOTICE",
       "003-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=fd5e2feff6ea25bed371a99cc732b3968d621505#fd5e2feff6ea25bed371a99cc732b3968d621505"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "craft-window",
@@ -523,7 +1578,83 @@
       "002-NOTICE",
       "003-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0#92d392cff132eaf53e13afff77f38b5c11b73aa0"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-winprint-gdi",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/winprint.rs?rev=64e7afd4d1483512385012c340ecaaaf0f3beb7f#64e7afd4d1483512385012c340ecaaaf0f3beb7f"
+  },
+  {
+    "name": "craft-wordmodel",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-xls",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-xlsx",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-xml",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
+  },
+  {
+    "name": "craft-zip",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/storytold/craft-libs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-ATTRIBUTION.md",
+      "002-NOTICE",
+      "003-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "crc32fast",
@@ -588,6 +1719,18 @@
   },
   {
     "name": "crypto-common",
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/crypto-common/0.1.7/download"
+  },
+  {
+    "name": "crypto-common",
     "version": "0.2.2",
     "license": "MIT OR Apache-2.0",
     "repository": "https://github.com/RustCrypto/traits",
@@ -622,6 +1765,65 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/cursor-icon/1.2.0/download"
+  },
+  {
+    "name": "curve25519-dalek",
+    "version": "4.1.3",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/curve25519-dalek/4.1.3/download"
+  },
+  {
+    "name": "data-url",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/servo/rust-url",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/data-url/0.3.2/download"
+  },
+  {
+    "name": "der",
+    "version": "0.7.10",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/der",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/der/0.7.10/download"
+  },
+  {
+    "name": "der_derive",
+    "version": "0.7.3",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/der/derive",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/der_derive/0.7.3/download"
+  },
+  {
+    "name": "digest",
+    "version": "0.10.7",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/traits",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/digest/0.10.7/download"
   },
   {
     "name": "digest",
@@ -672,6 +1874,17 @@
     "source_url": "https://crates.io/api/v1/crates/dpi/0.1.2/download"
   },
   {
+    "name": "dunce",
+    "version": "1.0.5",
+    "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+    "repository": "https://gitlab.com/kornelski/dunce",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/dunce/1.0.5/download"
+  },
+  {
     "name": "ecolor",
     "version": "0.37.0",
     "license": "MIT OR Apache-2.0",
@@ -680,7 +1893,30 @@
       "000-LICENSE-APACHE",
       "001-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
+  },
+  {
+    "name": "ed25519",
+    "version": "2.2.3",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/signatures/tree/master/ed25519",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/ed25519/2.2.3/download"
+  },
+  {
+    "name": "ed25519-dalek",
+    "version": "2.2.0",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/ed25519-dalek/2.2.0/download"
   },
   {
     "name": "eframe",
@@ -691,7 +1927,7 @@
       "000-LICENSE-APACHE",
       "001-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
   },
   {
     "name": "egui",
@@ -702,7 +1938,7 @@
       "000-LICENSE-APACHE",
       "001-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
   },
   {
     "name": "egui-wgpu",
@@ -713,7 +1949,7 @@
       "000-LICENSE-APACHE",
       "001-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
   },
   {
     "name": "egui_extras",
@@ -724,7 +1960,7 @@
       "000-LICENSE-APACHE",
       "001-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
   },
   {
     "name": "egui_glow",
@@ -735,7 +1971,7 @@
       "000-LICENSE-APACHE",
       "001-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
   },
   {
     "name": "either",
@@ -758,7 +1994,31 @@
       "000-LICENSE-APACHE",
       "001-LICENSE-MIT"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
+  },
+  {
+    "name": "embedded-io",
+    "version": "0.4.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/embassy-rs/embedded-io",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/embedded-io/0.4.0/download"
+  },
+  {
+    "name": "embedded-io",
+    "version": "0.6.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-embedded/embedded-hal",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/embedded-io/0.6.1/download"
   },
   {
     "name": "encoding_rs",
@@ -807,9 +2067,10 @@
     "repository": "https://github.com/emilk/egui/tree/main/crates/epaint",
     "texts": [
       "000-LICENSE-APACHE",
-      "001-LICENSE-MIT"
+      "001-LICENSE-MIT",
+      "002-OFL.txt"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
   },
   {
     "name": "epaint_default_fonts",
@@ -822,7 +2083,7 @@
       "002-emoji-icon-font-mit-license.txt",
       "003-OFL.txt"
     ],
-    "source": "git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a"
+    "source": "git+https://github.com/storytold/egui.git?rev=399fc6e0ea65059e37de680f11ebbd177bf7d4ff#399fc6e0ea65059e37de680f11ebbd177bf7d4ff"
   },
   {
     "name": "equivalent",
@@ -848,6 +2109,29 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/euclid/0.22.14/download"
+  },
+  {
+    "name": "exr",
+    "version": "1.74.3",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/johannesvollmer/exrs",
+    "texts": [
+      "000-LICENSE.md"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/exr/1.74.3/download"
+  },
+  {
+    "name": "fastrand",
+    "version": "2.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/smol-rs/fastrand",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/fastrand/2.5.0/download"
   },
   {
     "name": "fax",
@@ -885,6 +2169,18 @@
     "source_url": "https://crates.io/api/v1/crates/fearless_simd/0.4.1/download"
   },
   {
+    "name": "find-msvc-tools",
+    "version": "0.1.14",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/cc-rs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/find-msvc-tools/0.1.14/download"
+  },
+  {
     "name": "fixed_decimal",
     "version": "0.7.3",
     "license": "Unicode-3.0",
@@ -894,6 +2190,17 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/fixed_decimal/0.7.3/download"
+  },
+  {
+    "name": "flagset",
+    "version": "0.4.7",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/enarx/flagset",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/flagset/0.4.7/download"
   },
   {
     "name": "flate2",
@@ -917,18 +2224,6 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/float-cmp/0.9.0/download"
-  },
-  {
-    "name": "fnv",
-    "version": "1.0.7",
-    "license": "Apache-2.0 / MIT",
-    "repository": "https://github.com/servo/rust-fnv",
-    "texts": [
-      "000-LICENSE-APACHE",
-      "001-LICENSE-MIT"
-    ],
-    "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/fnv/1.0.7/download"
   },
   {
     "name": "foldhash",
@@ -955,7 +2250,7 @@
   },
   {
     "name": "font-types",
-    "version": "0.12.6",
+    "version": "0.12.7",
     "license": "MIT OR Apache-2.0",
     "repository": "https://github.com/googlefonts/fontations",
     "texts": [
@@ -963,7 +2258,18 @@
       "001-LICENSE-MIT"
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/font-types/0.12.6/download"
+    "source_url": "https://crates.io/api/v1/crates/font-types/0.12.7/download"
+  },
+  {
+    "name": "fs_extra",
+    "version": "1.3.0",
+    "license": "MIT",
+    "repository": "https://github.com/webdesus/fs_extra",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/fs_extra/1.3.0/download"
   },
   {
     "name": "futures-core",
@@ -1038,6 +2344,29 @@
     "source_url": "https://crates.io/api/v1/crates/futures-util/0.3.34/download"
   },
   {
+    "name": "generic-array",
+    "version": "0.14.7",
+    "license": "MIT",
+    "repository": "https://github.com/fizyk20/generic-array.git",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/generic-array/0.14.7/download"
+  },
+  {
+    "name": "getrandom",
+    "version": "0.2.17",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/getrandom",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/getrandom/0.2.17/download"
+  },
+  {
     "name": "getrandom",
     "version": "0.3.4",
     "license": "MIT OR Apache-2.0",
@@ -1048,6 +2377,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/getrandom/0.3.4/download"
+  },
+  {
+    "name": "getrandom",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/getrandom",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/getrandom/0.4.3/download"
   },
   {
     "name": "gif",
@@ -1111,6 +2452,16 @@
     "source_url": "https://crates.io/api/v1/crates/half/2.7.1/download"
   },
   {
+    "name": "harfbuzz-subset-sys",
+    "version": "0.1.0+harfbuzz-15.0.0",
+    "license": "MIT AND MIT-Modern-Variant",
+    "repository": "https://github.com/storytold/harfbuzz",
+    "texts": [
+      "000-COPYING"
+    ],
+    "source": "git+https://github.com/storytold/harfbuzz.git?rev=f32ed1e548eaa8852bff47e49a90629a013a2faa#f32ed1e548eaa8852bff47e49a90629a013a2faa"
+  },
+  {
     "name": "harfrust",
     "version": "0.12.0",
     "license": "MIT",
@@ -1145,6 +2496,19 @@
     "source_url": "https://crates.io/api/v1/crates/hashbrown/0.17.1/download"
   },
   {
+    "name": "hayro-jpeg2000",
+    "version": "0.3.5",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/LaurenzV/hayro",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT",
+      "002-LICENSE.txt"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/hayro-jpeg2000/0.3.5/download"
+  },
+  {
     "name": "hmac",
     "version": "0.13.0",
     "license": "MIT OR Apache-2.0",
@@ -1155,6 +2519,30 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/hmac/0.13.0/download"
+  },
+  {
+    "name": "http",
+    "version": "1.5.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/hyperium/http",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/http/1.5.0/download"
+  },
+  {
+    "name": "httparse",
+    "version": "1.10.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/seanmonstar/httparse",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/httparse/1.10.1/download"
   },
   {
     "name": "hybrid-array",
@@ -1169,6 +2557,40 @@
     "source_url": "https://crates.io/api/v1/crates/hybrid-array/0.4.15/download"
   },
   {
+    "name": "hypher",
+    "version": "0.1.8",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/typst/hypher",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/hypher/0.1.8/download"
+  },
+  {
+    "name": "icu_calendar",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/icu_calendar/2.3.0/download"
+  },
+  {
+    "name": "icu_collator",
+    "version": "2.3.1",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/icu_collator/2.3.1/download"
+  },
+  {
     "name": "icu_collections",
     "version": "2.3.0",
     "license": "Unicode-3.0",
@@ -1178,6 +2600,17 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/icu_collections/2.3.0/download"
+  },
+  {
+    "name": "icu_datetime",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/icu_datetime/2.3.0/download"
   },
   {
     "name": "icu_decimal",
@@ -1323,6 +2756,17 @@
     "source_url": "https://crates.io/api/v1/crates/icu_provider_blob/2.3.0/download"
   },
   {
+    "name": "icu_time",
+    "version": "2.3.0",
+    "license": "Unicode-3.0",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/icu_time/2.3.0/download"
+  },
+  {
     "name": "image",
     "version": "0.25.10",
     "license": "MIT OR Apache-2.0",
@@ -1358,6 +2802,17 @@
     "source_url": "https://crates.io/api/v1/crates/imagesize/0.14.0/download"
   },
   {
+    "name": "imagesize",
+    "version": "0.15.0",
+    "license": "MIT",
+    "repository": "https://github.com/Roughsketch/imagesize",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/imagesize/0.15.0/download"
+  },
+  {
     "name": "indexmap",
     "version": "2.14.2",
     "license": "Apache-2.0 OR MIT",
@@ -1380,6 +2835,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/inout/0.2.2/download"
+  },
+  {
+    "name": "inventory",
+    "version": "0.3.25",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/inventory",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/inventory/0.3.25/download"
   },
   {
     "name": "itertools",
@@ -1406,6 +2873,31 @@
     "source_url": "https://crates.io/api/v1/crates/itoa/1.0.18/download"
   },
   {
+    "name": "jobserver",
+    "version": "0.1.35",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-lang/jobserver-rs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/jobserver/0.1.35/download"
+  },
+  {
+    "name": "jpeg-encoder",
+    "version": "0.7.1",
+    "license": "(MIT OR Apache-2.0) AND IJG",
+    "repository": "https://github.com/vstroebel/jpeg-encoder",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-IJG",
+      "002-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/jpeg-encoder/0.7.1/download"
+  },
+  {
     "name": "js-sys",
     "version": "0.3.106",
     "license": "MIT OR Apache-2.0",
@@ -1429,7 +2921,7 @@
       "003-LICENSE-MIT",
       "004-LICENSE"
     ],
-    "source": "git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b"
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "kurbo",
@@ -1442,6 +2934,17 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/kurbo/0.13.1/download"
+  },
+  {
+    "name": "lebe",
+    "version": "0.5.3",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/johannesvollmer/lebe",
+    "texts": [
+      "000-LICENSE-BSD-3-Clause"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/lebe/0.5.3/download"
   },
   {
     "name": "libm",
@@ -1465,6 +2968,17 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/linebender_resource_handle/0.1.1/download"
+  },
+  {
+    "name": "linesweeper",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/jneem/linesweeper",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/craft-libs?rev=ad10c35ae545f0fb816364381a1a8154012b2359#ad10c35ae545f0fb816364381a1a8154012b2359"
   },
   {
     "name": "litemap",
@@ -1512,6 +3026,30 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/log/0.4.34/download"
+  },
+  {
+    "name": "md-5",
+    "version": "0.10.6",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/md-5/0.10.6/download"
+  },
+  {
+    "name": "md4",
+    "version": "0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/md4/0.11.0/download"
   },
   {
     "name": "memchr",
@@ -1698,6 +3236,18 @@
     "source_url": "https://crates.io/api/v1/crates/pdf-writer/0.15.0/download"
   },
   {
+    "name": "pem-rfc7468",
+    "version": "0.7.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/pem-rfc7468",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/pem-rfc7468/0.7.0/download"
+  },
+  {
     "name": "peniko",
     "version": "0.6.1",
     "license": "Apache-2.0 OR MIT",
@@ -1720,6 +3270,17 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/percent-encoding/2.3.2/download"
+  },
+  {
+    "name": "pico-args",
+    "version": "0.5.0",
+    "license": "MIT",
+    "repository": "https://github.com/RazrFalcon/pico-args",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/pico-args/0.5.0/download"
   },
   {
     "name": "pin-project",
@@ -1756,6 +3317,30 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/pin-project-lite/0.2.17/download"
+  },
+  {
+    "name": "pkcs8",
+    "version": "0.10.2",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/pkcs8",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/pkcs8/0.10.2/download"
+  },
+  {
+    "name": "png",
+    "version": "0.17.16",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/image-rs/image-png",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/png/0.17.16/download"
   },
   {
     "name": "png",
@@ -1805,6 +3390,18 @@
     "source_url": "https://crates.io/api/v1/crates/potential_utf/0.1.6/download"
   },
   {
+    "name": "proc-macro-crate",
+    "version": "3.5.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/bkchr/proc-macro-crate",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/proc-macro-crate/3.5.0/download"
+  },
+  {
     "name": "proc-macro2",
     "version": "1.0.107",
     "license": "MIT OR Apache-2.0",
@@ -1842,6 +3439,18 @@
     "source_url": "https://crates.io/api/v1/crates/pxfm/0.1.30/download"
   },
   {
+    "name": "qoi",
+    "version": "0.4.1",
+    "license": "MIT/Apache-2.0",
+    "repository": "https://github.com/aldanor/qoi-rust",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/qoi/0.4.1/download"
+  },
+  {
     "name": "quick-error",
     "version": "2.0.1",
     "license": "MIT/Apache-2.0",
@@ -1875,6 +3484,32 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/quote/1.0.47/download"
+  },
+  {
+    "name": "rand_core",
+    "version": "0.6.4",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-COPYRIGHT",
+      "002-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/rand_core/0.6.4/download"
+  },
+  {
+    "name": "rand_core",
+    "version": "0.10.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rust-random/rand_core",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-COPYRIGHT",
+      "002-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/rand_core/0.10.1/download"
   },
   {
     "name": "raw-window-handle",
@@ -1962,6 +3597,18 @@
     "source_url": "https://crates.io/api/v1/crates/read-fonts/0.44.0/download"
   },
   {
+    "name": "read-fonts",
+    "version": "0.46.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/read-fonts/0.46.0/download"
+  },
+  {
     "name": "regex",
     "version": "1.13.1",
     "license": "MIT OR Apache-2.0",
@@ -1999,6 +3646,18 @@
     "source_url": "https://crates.io/api/v1/crates/regex-syntax/0.8.11/download"
   },
   {
+    "name": "resvg",
+    "version": "0.48.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/resvg",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/resvg/0.48.1/download"
+  },
+  {
     "name": "rfd",
     "version": "0.17.2",
     "license": "MIT",
@@ -2009,6 +3668,45 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/rfd/0.17.2/download"
+  },
+  {
+    "name": "rgb",
+    "version": "0.8.53",
+    "license": "MIT",
+    "repository": "https://github.com/kornelski/rust-rgb",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/rgb/0.8.53/download"
+  },
+  {
+    "name": "ring",
+    "version": "0.17.14",
+    "license": "Apache-2.0 AND ISC",
+    "repository": "https://github.com/briansmith/ring",
+    "texts": [
+      "000-LICENSE",
+      "001-LICENSE-other-bits",
+      "002-LICENSE-BoringSSL",
+      "003-LICENSE-APACHE",
+      "004-LICENSE-MIT",
+      "005-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/ring/0.17.14/download"
+  },
+  {
+    "name": "roxmltree",
+    "version": "0.21.2",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RazrFalcon/roxmltree",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/roxmltree/0.21.2/download"
   },
   {
     "name": "rustc-hash",
@@ -2035,6 +3733,66 @@
     "source_url": "https://crates.io/api/v1/crates/rustc-hash/2.1.3/download"
   },
   {
+    "name": "rustc_version",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/djc/rustc-version-rs",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/rustc_version/0.4.1/download"
+  },
+  {
+    "name": "rustls",
+    "version": "0.23.46",
+    "license": "Apache-2.0 OR ISC OR MIT",
+    "repository": "https://github.com/rustls/rustls",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-ISC",
+      "002-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/rustls/0.23.46/download"
+  },
+  {
+    "name": "rustls-pki-types",
+    "version": "1.15.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rustls/pki-types",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/rustls-pki-types/1.15.1/download"
+  },
+  {
+    "name": "rustls-platform-verifier",
+    "version": "0.7.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/rustls/rustls-platform-verifier",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/download"
+  },
+  {
+    "name": "rustls-webpki",
+    "version": "0.103.16",
+    "license": "ISC",
+    "repository": "https://github.com/rustls/webpki",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/rustls-webpki/0.103.16/download"
+  },
+  {
     "name": "rustversion",
     "version": "1.0.23",
     "license": "MIT OR Apache-2.0",
@@ -2059,6 +3817,18 @@
     "source_url": "https://crates.io/api/v1/crates/ryu/1.0.23/download"
   },
   {
+    "name": "scoped-tls",
+    "version": "1.0.1",
+    "license": "MIT/Apache-2.0",
+    "repository": "https://github.com/alexcrichton/scoped-tls",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/scoped-tls/1.0.1/download"
+  },
+  {
     "name": "scopeguard",
     "version": "1.2.0",
     "license": "MIT OR Apache-2.0",
@@ -2081,6 +3851,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/self_cell/1.3.0/download"
+  },
+  {
+    "name": "semver",
+    "version": "1.0.28",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/semver",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/semver/1.0.28/download"
   },
   {
     "name": "send_wrapper",
@@ -2144,7 +3926,7 @@
   },
   {
     "name": "serde_spanned",
-    "version": "1.1.1",
+    "version": "1.1.3",
     "license": "MIT OR Apache-2.0",
     "repository": "https://github.com/toml-rs/toml",
     "texts": [
@@ -2152,7 +3934,19 @@
       "001-LICENSE-MIT"
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/serde_spanned/1.1.1/download"
+    "source_url": "https://crates.io/api/v1/crates/serde_spanned/1.1.3/download"
+  },
+  {
+    "name": "sha1",
+    "version": "0.10.7",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/sha1/0.10.7/download"
   },
   {
     "name": "sha1",
@@ -2168,6 +3962,18 @@
   },
   {
     "name": "sha2",
+    "version": "0.10.9",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/sha2/0.10.9/download"
+  },
+  {
+    "name": "sha2",
     "version": "0.11.1",
     "license": "MIT OR Apache-2.0",
     "repository": "https://github.com/RustCrypto/hashes",
@@ -2179,6 +3985,30 @@
     "source_url": "https://crates.io/api/v1/crates/sha2/0.11.1/download"
   },
   {
+    "name": "shlex",
+    "version": "2.0.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/comex/rust-shlex",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/shlex/2.0.1/download"
+  },
+  {
+    "name": "signature",
+    "version": "2.2.0",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/traits/tree/master/signature",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/signature/2.2.0/download"
+  },
+  {
     "name": "simd-adler32",
     "version": "0.3.10",
     "license": "MIT",
@@ -2188,6 +4018,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/simd-adler32/0.3.10/download"
+  },
+  {
+    "name": "simplecss",
+    "version": "0.2.2",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/simplecss",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/simplecss/0.2.2/download"
   },
   {
     "name": "siphasher",
@@ -2237,6 +4079,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/skrifa/0.47.0/download"
+  },
+  {
+    "name": "skrifa",
+    "version": "0.49.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/skrifa/0.49.0/download"
   },
   {
     "name": "slab",
@@ -2297,6 +4151,18 @@
     "source_url": "https://crates.io/api/v1/crates/spirv/0.4.0+sdk-1.4.341.0/download"
   },
   {
+    "name": "spki",
+    "version": "0.7.3",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/spki",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/spki/0.7.3/download"
+  },
+  {
     "name": "stable_deref_trait",
     "version": "1.2.1",
     "license": "MIT OR Apache-2.0",
@@ -2345,6 +4211,29 @@
     "source_url": "https://crates.io/api/v1/crates/subsetter/0.2.6/download"
   },
   {
+    "name": "subtle",
+    "version": "2.6.1",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/dalek-cryptography/subtle",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/subtle/2.6.1/download"
+  },
+  {
+    "name": "svgtypes",
+    "version": "0.16.2",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/svgtypes",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/svgtypes/0.16.2/download"
+  },
+  {
     "name": "syn",
     "version": "2.0.119",
     "license": "MIT OR Apache-2.0",
@@ -2390,6 +4279,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/sys-locale/0.3.2/download"
+  },
+  {
+    "name": "tempfile",
+    "version": "3.27.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/Stebalien/tempfile",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/tempfile/3.27.0/download"
   },
   {
     "name": "termcolor",
@@ -2453,6 +4354,17 @@
     "source_url": "https://crates.io/api/v1/crates/tiff/0.11.3/download"
   },
   {
+    "name": "tiny-skia",
+    "version": "0.12.0",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/linebender/tiny-skia",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/tiny-skia/0.12.0/download"
+  },
+  {
     "name": "tiny-skia-path",
     "version": "0.12.0",
     "license": "BSD-3-Clause",
@@ -2489,7 +4401,7 @@
   },
   {
     "name": "toml",
-    "version": "1.1.6+spec-1.1.0",
+    "version": "1.1.8+spec-1.1.0",
     "license": "MIT OR Apache-2.0",
     "repository": "https://github.com/toml-rs/toml",
     "texts": [
@@ -2497,22 +4409,10 @@
       "001-LICENSE-MIT"
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/toml/1.1.6+spec-1.1.0/download"
+    "source_url": "https://crates.io/api/v1/crates/toml/1.1.8+spec-1.1.0/download"
   },
   {
     "name": "toml_datetime",
-    "version": "1.1.1+spec-1.1.0",
-    "license": "MIT OR Apache-2.0",
-    "repository": "https://github.com/toml-rs/toml",
-    "texts": [
-      "000-LICENSE-APACHE",
-      "001-LICENSE-MIT"
-    ],
-    "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/toml_datetime/1.1.1+spec-1.1.0/download"
-  },
-  {
-    "name": "toml_parser",
     "version": "1.1.3+spec-1.1.0",
     "license": "MIT OR Apache-2.0",
     "repository": "https://github.com/toml-rs/toml",
@@ -2521,11 +4421,11 @@
       "001-LICENSE-MIT"
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/toml_parser/1.1.3+spec-1.1.0/download"
+    "source_url": "https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0/download"
   },
   {
-    "name": "toml_writer",
-    "version": "1.1.2+spec-1.1.0",
+    "name": "toml_edit",
+    "version": "0.25.15+spec-1.1.0",
     "license": "MIT OR Apache-2.0",
     "repository": "https://github.com/toml-rs/toml",
     "texts": [
@@ -2533,7 +4433,31 @@
       "001-LICENSE-MIT"
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/toml_writer/1.1.2+spec-1.1.0/download"
+    "source_url": "https://crates.io/api/v1/crates/toml_edit/0.25.15+spec-1.1.0/download"
+  },
+  {
+    "name": "toml_parser",
+    "version": "1.1.7+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/toml_parser/1.1.7+spec-1.1.0/download"
+  },
+  {
+    "name": "toml_writer",
+    "version": "1.2.0+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/toml-rs/toml",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/toml_writer/1.2.0+spec-1.1.0/download"
   },
   {
     "name": "tracing",
@@ -2582,6 +4506,30 @@
     "source_url": "https://crates.io/api/v1/crates/type-map/0.5.1/download"
   },
   {
+    "name": "typed-path",
+    "version": "0.13.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/chipsenkbeil/typed-path",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/typed-path/0.13.0/download"
+  },
+  {
+    "name": "typeid",
+    "version": "1.0.3",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/dtolnay/typeid",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/typeid/1.0.3/download"
+  },
+  {
     "name": "typenum",
     "version": "1.20.1",
     "license": "MIT OR Apache-2.0",
@@ -2606,6 +4554,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/unicode-bidi/0.3.18/download"
+  },
+  {
+    "name": "unicode-bidi-mirroring",
+    "version": "0.4.0",
+    "license": "MIT/Apache-2.0",
+    "repository": "https://github.com/RazrFalcon/unicode-bidi-mirroring",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/unicode-bidi-mirroring/0.4.0/download"
   },
   {
     "name": "unicode-general-category",
@@ -2708,6 +4668,64 @@
     "source_url": "https://crates.io/api/v1/crates/unicode-width/0.2.2/download"
   },
   {
+    "name": "untrusted",
+    "version": "0.7.1",
+    "license": "ISC",
+    "repository": "https://github.com/briansmith/untrusted",
+    "texts": [
+      "000-LICENSE.txt"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/untrusted/0.7.1/download"
+  },
+  {
+    "name": "untrusted",
+    "version": "0.9.0",
+    "license": "ISC",
+    "repository": "https://github.com/briansmith/untrusted",
+    "texts": [
+      "000-LICENSE.txt"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/untrusted/0.9.0/download"
+  },
+  {
+    "name": "ureq",
+    "version": "3.5.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/algesten/ureq",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/ureq/3.5.0/download"
+  },
+  {
+    "name": "ureq-proto",
+    "version": "0.6.5",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/algesten/ureq-proto",
+    "texts": [
+      "000-LICENSE-APACHE.txt",
+      "001-LICENSE-MIT.txt"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/ureq-proto/0.6.5/download"
+  },
+  {
+    "name": "usvg",
+    "version": "0.48.1",
+    "license": "Apache-2.0 OR MIT",
+    "repository": "https://github.com/linebender/resvg",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/usvg/0.48.1/download"
+  },
+  {
     "name": "utf16_iter",
     "version": "1.0.5",
     "license": "Apache-2.0 OR MIT",
@@ -2719,6 +4737,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/utf16_iter/1.0.5/download"
+  },
+  {
+    "name": "utf8-zero",
+    "version": "0.8.1",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/algesten/utf8-zero",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/utf8-zero/0.8.1/download"
   },
   {
     "name": "utf8_iter",
@@ -2744,6 +4774,30 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/uuid/1.27.0/download"
+  },
+  {
+    "name": "vectorcraft-geom",
+    "version": "0.18.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-NOTICE",
+      "002-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
+  },
+  {
+    "name": "vectorcraft-pathops",
+    "version": "0.18.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": null,
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-NOTICE",
+      "002-LICENSE-MIT"
+    ],
+    "source": "git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e"
   },
   {
     "name": "vello_common",
@@ -2868,6 +4922,28 @@
     "source_url": "https://crates.io/api/v1/crates/web-time/1.1.0/download"
   },
   {
+    "name": "webpki-root-certs",
+    "version": "1.0.11",
+    "license": "CDLA-Permissive-2.0",
+    "repository": "https://github.com/rustls/webpki-roots",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/webpki-root-certs/1.0.11/download"
+  },
+  {
+    "name": "webpki-roots",
+    "version": "1.0.11",
+    "license": "CDLA-Permissive-2.0",
+    "repository": "https://github.com/rustls/webpki-roots",
+    "texts": [
+      "000-LICENSE"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/webpki-roots/1.0.11/download"
+  },
+  {
     "name": "weezl",
     "version": "0.1.12",
     "license": "MIT OR Apache-2.0",
@@ -2961,7 +5037,7 @@
       "001-LICENSE",
       "002-ATTRIBUTION.md"
     ],
-    "source": "git+https://github.com/storytold/winit.git?rev=a517b3846ee8457d84ee4975110bfda6797c44dc#a517b3846ee8457d84ee4975110bfda6797c44dc"
+    "source": "git+https://github.com/storytold/winit.git?rev=3fd7ae64762f82a73b78bd24f453f82c4291067d#3fd7ae64762f82a73b78bd24f453f82c4291067d"
   },
   {
     "name": "winnow",
@@ -2976,7 +5052,7 @@
   },
   {
     "name": "wordcraft-doc",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -2989,7 +5065,7 @@
   },
   {
     "name": "wordcraft-docbin",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3002,7 +5078,7 @@
   },
   {
     "name": "wordcraft-docx",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3015,7 +5091,7 @@
   },
   {
     "name": "wordcraft-engine",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3028,7 +5104,7 @@
   },
   {
     "name": "wordcraft-fonts",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3041,7 +5117,7 @@
   },
   {
     "name": "wordcraft-formats",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3054,7 +5130,7 @@
   },
   {
     "name": "wordcraft-geom",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3067,20 +5143,7 @@
   },
   {
     "name": "wordcraft-layout",
-    "version": "0.18.1",
-    "license": "MIT OR Apache-2.0",
-    "repository": null,
-    "texts": [
-      "000-LICENSE-APACHE",
-      "001-ATTRIBUTION.md",
-      "002-NOTICE",
-      "003-LICENSE-MIT"
-    ],
-    "source": null
-  },
-  {
-    "name": "wordcraft-metafile",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3093,7 +5156,7 @@
   },
   {
     "name": "wordcraft-pdf",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3106,7 +5169,7 @@
   },
   {
     "name": "wordcraft-render",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3119,7 +5182,7 @@
   },
   {
     "name": "wordcraft-ui-egui",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3132,7 +5195,7 @@
   },
   {
     "name": "wordcraft-web",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3145,7 +5208,7 @@
   },
   {
     "name": "wordcraft-zotero",
-    "version": "0.18.1",
+    "version": "0.20.1",
     "license": "MIT OR Apache-2.0",
     "repository": null,
     "texts": [
@@ -3167,6 +5230,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/write-fonts/0.48.1/download"
+  },
+  {
+    "name": "write-fonts",
+    "version": "0.55.0",
+    "license": "MIT OR Apache-2.0",
+    "repository": "https://github.com/googlefonts/fontations",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/write-fonts/0.55.0/download"
   },
   {
     "name": "write16",
@@ -3345,14 +5420,14 @@
   },
   {
     "name": "zip",
-    "version": "3.0.0",
+    "version": "9.1.0",
     "license": "MIT",
-    "repository": "https://github.com/zip-rs/zip2.git",
+    "repository": "https://github.com/zip-rs/zip2",
     "texts": [
       "000-LICENSE"
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/zip/3.0.0/download"
+    "source_url": "https://crates.io/api/v1/crates/zip/9.1.0/download"
   },
   {
     "name": "zlib-rs",
@@ -3377,17 +5452,6 @@
     "source_url": "https://crates.io/api/v1/crates/zmij/1.0.23/download"
   },
   {
-    "name": "zopfli",
-    "version": "0.8.3",
-    "license": "Apache-2.0",
-    "repository": "https://github.com/zopfli-rs/zopfli",
-    "texts": [
-      "000-COPYING"
-    ],
-    "source": "registry+https://github.com/rust-lang/crates.io-index",
-    "source_url": "https://crates.io/api/v1/crates/zopfli/0.8.3/download"
-  },
-  {
     "name": "zune-core",
     "version": "0.5.3",
     "license": "MIT OR Apache-2.0 OR Zlib",
@@ -3401,6 +5465,19 @@
     "source_url": "https://crates.io/api/v1/crates/zune-core/0.5.3/download"
   },
   {
+    "name": "zune-inflate",
+    "version": "0.2.54",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "repository": "https://github.com/etemesi254/zune-image",
+    "revision": "69502ce83fdfecdd0beefd677e2abb3781b29d98",
+    "texts": [
+      "LICENSE.md",
+      "LICENSE-ZLIB"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/zune-inflate/0.2.54/download"
+  },
+  {
     "name": "zune-jpeg",
     "version": "0.5.15",
     "license": "MIT OR Apache-2.0 OR Zlib",
@@ -3412,5 +5489,18 @@
     ],
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "source_url": "https://crates.io/api/v1/crates/zune-jpeg/0.5.15/download"
+  },
+  {
+    "name": "zune-jpegxl",
+    "version": "0.5.2",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "repository": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpegxl",
+    "texts": [
+      "000-LICENSE-APACHE",
+      "001-LICENSE-ZLIB",
+      "002-LICENSE-MIT"
+    ],
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "source_url": "https://crates.io/api/v1/crates/zune-jpegxl/0.5.2/download"
   }
 ]
