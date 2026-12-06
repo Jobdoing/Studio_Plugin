@@ -64,7 +64,7 @@ replace(app_files, '    fn apply_external_file(&mut self, id: u64, name: &str, b
 replace(app_files, '        let cmd = match command_for(req.purpose, name, bytes) {', '        let cmd = match req.command.as_ref().map(|(cmd, _)| Ok(cmd.as_str())).unwrap_or_else(|| command_for(req.purpose, name, bytes)) {')
 replace(app_files, '        let params = if cmd == "slide.fromOutline" {', '        let mut params = if cmd == "slide.fromOutline" {')
 replace(app_files, '        let result = if cmd == "file.openBytes" || self.viewing_target(&req.target) {', '        if let Some((_, extra)) = req.command.as_ref() {\n            if let Some(extra) = extra.as_object() {\n                for (key, value) in extra { if key != "name" && key != "data" { params[key] = value.clone(); } }\n            }\n        }\n        let result = if cmd == "file.openBytes" || self.viewing_target(&req.target) {')
-replace(app_commands, '                if self.services.pick_open.is_none() {\n                    return Err("picking a SmartArt picture needs the desktop app".into());\n                }\n', '')
+replace(app_commands, '                if self.services.pick_open.is_none() {\n                    return Err("picking a Diagram picture needs the desktop app".into());\n                }\n', '')
 replace(app_commands, '''                if self.services.pick_open.is_some() {
                     self.pick_and_insert("theme", "design.browseTheme");
                 } else {
@@ -109,24 +109,24 @@ replace(background, '''            if ui.button("Insert picture from file…").c
                 && let Some(pick)''')
 replace(ui / "ribbon/home.rs", 'let desktop = app.services.pick_open.is_some();', 'let desktop = app.services.pick_open.is_some() || app.services.open_async.is_some();')
 replace(ui / "ribbon/transitions.rs", 'let can_pick = app.services.pick_open.is_some();', 'let can_pick = app.services.pick_open.is_some() || app.services.open_async.is_some();')
-# Reuse the bounded OPC reader, rejecting unsupported macro data before it can be discarded.
-opc = source / "crates/pptx/src/opc.rs"
-replace(opc, '        for i in 0..zip.len() {', '''        if zip.file_names().any(|name| name.rsplit('/').next().is_some_and(|part| part.eq_ignore_ascii_case("vbaProject.bin"))) {
-            return Err(PptxError::Unsupported("Macro-enabled presentations are not supported".into()));
-        }
-        for i in 0..zip.len() {''')
-replace(opc, '        Ok(Package { parts, ct_cache: std::sync::OnceLock::new() })', '''        let package = Package { parts, ct_cache: std::sync::OnceLock::new() };
-        if let Some(types) = package.xml("[Content_Types].xml") {
-            if types.root.children_named("Override").chain(types.root.children_named("Default")).any(|part| {
-                part.attr("ContentType").is_some_and(|kind| {
-                    let kind = kind.to_ascii_lowercase();
-                    kind.contains("macroenabled") || kind.contains("vbaproject")
-                })
-            }) {
-                return Err(PptxError::Unsupported("Macro-enabled presentations are not supported".into()));
-            }
-        }
-        Ok(package)''')
+# craft-opc lives outside this tree now, so reject macro data (payload or content type) before any import path reads the package.
+pptx_lib = source / "crates/pptx/src/lib.rs"
+replace(pptx_lib, 'fn preflight_slides(bytes: &[u8]) -> Result<Vec<String>, PptxError> {\n', '''fn reject_macros(bytes: &[u8]) -> Result<(), PptxError> {
+    let Ok(mut pkg) = craft_opc::LazyPackage::open(bytes, &craft_pptx::LIMITS) else {
+        return Ok(());
+    };
+    let payload = pkg.names().iter().any(|name| name.rsplit('/').next().is_some_and(|part| part.eq_ignore_ascii_case("vbaProject.bin")));
+    let types = pkg.read("[Content_Types].xml").ok().flatten().map(|b| String::from_utf8_lossy(&b).to_ascii_lowercase()).unwrap_or_default();
+    if payload || types.contains("macroenabled") || types.contains("vbaproject") {
+        return Err(PptxError::Unsupported("Macro-enabled presentations are not supported".into()));
+    }
+    Ok(())
+}
+
+fn preflight_slides(bytes: &[u8]) -> Result<Vec<String>, PptxError> {
+    reject_macros(bytes)?;
+''')
+replace(pptx_lib, '    let (theme, media) = craft_pptx::import_theme(bytes)?;', '    reject_macros(bytes)?;\n    let (theme, media) = craft_pptx::import_theme(bytes)?;')
 shutil.copyfile(suite / "src/deck-import-tests.rs", ui / "studio_import_tests.rs")
 replace(lib, 'pub use panels as panes;', 'pub use panels as panes;\n#[cfg(test)]\nmod studio_import_tests;')
 shutil.copyfile(suite / "src/deck-macro-tests.rs", source / "crates/pptx/src/studio_macro_tests.rs")

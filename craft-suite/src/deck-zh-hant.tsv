@@ -187,7 +187,7 @@ Check Accessibility	檢查協助工具
 Check\nAccessibility	檢查協助工具
 Checkerboard	棋盤
 Chevron	＞形
-Choose a SmartArt Graphic	選擇 SmartArt 圖形
+Choose a Diagram Graphic	選擇 SmartArt 圖形
 Chord	弦形
 Circle	圓形
 Circle In	圓形內縮
@@ -1187,7 +1187,7 @@ Window	視窗
 Wipe	擦去
 With Previous	與前動畫同時
 WordArt	文字藝術師
-WordArt style {}	文字藝術師樣式 {}
+Decorative Text style {}	文字藝術師樣式 {}
 Words	字數
 Wrap Text in Shape	圖案內文字自動換行
 Wrap text in shape	圖案內文字自動換行
@@ -1241,7 +1241,7 @@ Set Zoom	設定縮放比例
 New Window	新增視窗
 Preview Animations	預覽動畫
 Print	列印
-Insert Picture in SmartArt…	在 SmartArt 中插入圖片…
+Insert Picture in Diagram…	在 SmartArt 中插入圖片…
 Reuse Slides…	重複使用投影片…
 Compare…	比較…
 Quick Access Toolbar	快速存取工具列
@@ -1255,14 +1255,14 @@ Photo Album…	相簿…
 Edit Photo Album…	編輯相簿…
 Action Settings	動作設定
 Text Pane	文字窗格
-Edit SmartArt Text	編輯 SmartArt 文字
+Edit Diagram Text	編輯 SmartArt 文字
 Add Shape	新增圖案
 Remove Shape	移除圖案
 Promote	升階
 Demote	降階
 Change Layout	變更版面配置
 Convert to SmartArt	轉換成 SmartArt
-Insert Picture in SmartArt	在 SmartArt 中插入圖片
+Insert Picture in Diagram	在 SmartArt 中插入圖片
 SmartArt Styles	SmartArt 樣式
 Change Colors	變更色彩
 Picture Style Gallery	圖片樣式庫
@@ -1491,7 +1491,7 @@ Remove from Quick Access Toolbar	從快速存取工具列移除
 Customize Quick Access Toolbar	自訂快速存取工具列
 Right-click any ribbon button to add it.	在功能區按鈕上按右鍵即可加入。
 Reset to Defaults	重設為預設值
-Select a SmartArt graphic to edit its text.	選取 SmartArt 圖形以編輯文字。
+Select a Diagram graphic to edit its text.	選取 SmartArt 圖形以編輯文字。
 Type your text here	在此輸入文字
 •	•
 + Add	＋ 新增
@@ -1631,7 +1631,7 @@ Selected text	選取的文字
 Whole presentation	整份簡報
 Mark all text in the presentation as:	將簡報中的所有文字標示為：
 Chart cell	圖表儲存格
-SmartArt items	SmartArt 項目
+Diagram items	SmartArt 項目
 Ordinals (1st) with superscript	序數 (1st) 改為上標
 Automatic bulleted and numbered lists	自動項目符號及編號清單
 Measurement units:	度量單位：
@@ -1675,7 +1675,7 @@ From	自
 Top Left Corner	左上角
 Columns…	欄…
 Hide	隱藏
-SmartArt text	SmartArt 文字
+Diagram text	SmartArt 文字
 Look up	查閱
 No synonyms for "{}".	找不到「{}」的同義字。
 Click the preview to zoom.	按一下預覽以縮放。
@@ -2158,3 +2158,9 @@ Peanut	花生形
 Neutron	中子軌跡
 Saved {name} to the document center	已將 {name} 儲存至文件中心
 Saved {name}; newer changes remain unsaved	已儲存 {name}；較新的變更尚未儲存
+Convert to Diagram	轉換成 SmartArt
+Decorative Text	文字藝術師
+Diagram	SmartArt
+Diagram Styles	SmartArt 樣式
+Diagram Design	SmartArt 設計
+the text became a Diagram graphic	文字已轉換為 SmartArt 圖形
