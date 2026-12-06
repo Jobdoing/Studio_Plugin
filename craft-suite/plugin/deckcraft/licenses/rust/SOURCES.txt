@@ -19,6 +19,7 @@ bumpalo 3.20.3 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/bumpalo/3.20
 bytemuck 1.25.2 (Zlib OR Apache-2.0 OR MIT): https://crates.io/api/v1/crates/bytemuck/1.25.2/download
 bytemuck_derive 1.12.1 (Zlib OR Apache-2.0 OR MIT): https://crates.io/api/v1/crates/bytemuck_derive/1.12.1/download
 byteorder-lite 0.1.0 (Unlicense OR MIT): https://crates.io/api/v1/crates/byteorder-lite/0.1.0/download
+calendrical_calculations 0.2.4 (Apache-2.0): https://crates.io/api/v1/crates/calendrical_calculations/0.2.4/download
 cfg-if 1.0.5 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/cfg-if/1.0.5/download
 cfg_aliases 0.2.2 (MIT): https://crates.io/api/v1/crates/cfg_aliases/0.2.2/download
 chrono 0.4.45 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/chrono/0.4.45/download
@@ -27,56 +28,87 @@ codespan-reporting 0.13.1 (Apache-2.0): https://crates.io/api/v1/crates/codespan
 color 0.3.3 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/color/0.3.3/download
 color_quant 1.1.0 (MIT): https://crates.io/api/v1/crates/color_quant/1.1.0/download
 core_maths 0.1.1 (MIT): https://crates.io/api/v1/crates/core_maths/0.1.1/download
-craft-audio 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=75895c0321d8cb6e175a42466cba050352b117c5#75895c0321d8cb6e175a42466cba050352b117c5
-craft-fonts-build 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b
-craft-i18n 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b
-craft-media 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=75895c0321d8cb6e175a42466cba050352b117c5#75895c0321d8cb6e175a42466cba050352b117c5
-craft-pdf 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b
-craft-ui 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b
-craft-web-api 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=fd5e2feff6ea25bed371a99cc732b3968d621505#fd5e2feff6ea25bed371a99cc732b3968d621505
-craft-web-host 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=fd5e2feff6ea25bed371a99cc732b3968d621505#fd5e2feff6ea25bed371a99cc732b3968d621505
+craft-atomic 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-audio 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-behavior 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-cfb 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-cloud-ui 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-codepage 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-deckcraft-format 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-docpath 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-drawingml 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-font-catalog 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-fonts-build 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-host 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-i18n 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-keymap 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-media 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-metafile 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-mime 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-opc 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-pdf 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-platform 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-pptx 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-quit 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-rtf 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-settings 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-svg 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-theme 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-tracked 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-ui 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-ui-canvas 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-ui-contract 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-ui-macros 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-ui-panels 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-ui-patterns 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-ui-shell 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-ui-widgets 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-video 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-web-api 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-web-host 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-window 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-xml 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
+craft-zip 0.1.0 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
 crc32fast 1.5.2 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/crc32fast/1.5.2/download
 crossbeam-channel 0.5.17 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/crossbeam-channel/0.5.17/download
 crossbeam-deque 0.8.8 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/crossbeam-deque/0.8.8/download
 crossbeam-epoch 0.9.21 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/crossbeam-epoch/0.9.21/download
 crossbeam-utils 0.8.23 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/crossbeam-utils/0.8.23/download
 cursor-icon 1.2.0 (MIT OR Apache-2.0 OR Zlib): https://crates.io/api/v1/crates/cursor-icon/1.2.0/download
-deckcraft-anim 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-av1 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-bitstream 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-color 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-engine 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-fonts 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-format 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-geom 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-h264 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-hevc 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-media 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-metafile 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-model 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-pdf 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-pptx 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-render 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-text 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-ui-egui 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-vp9 0.18.1 (MIT OR Apache-2.0): None
-deckcraft-web 0.18.1 (MIT OR Apache-2.0): None
+data-url 0.3.2 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/data-url/0.3.2/download
+deckcraft-anim 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-color 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-engine 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-fonts 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-format 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-geom 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-media 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-model 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-pdf 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-ppt 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-pptx 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-render 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-text 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-ui-egui 0.20.0 (MIT OR Apache-2.0): None
+deckcraft-web 0.20.0 (MIT OR Apache-2.0): None
 displaydoc 0.2.7 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/displaydoc/0.2.7/download
 document-features 0.2.12 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/document-features/0.2.12/download
 dpi 0.1.2 (Apache-2.0 AND MIT): https://crates.io/api/v1/crates/dpi/0.1.2/download
-ecolor 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
-eframe 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
-egui 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
-egui-wgpu 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
-egui_extras 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
-egui_glow 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
+ecolor 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
+eframe 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
+egui 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
+egui-wgpu 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
+egui_extras 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
+egui_glow 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
 either 1.19.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/either/1.19.0/download
-emath 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
+emath 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
+embedded-io 0.4.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/embedded-io/0.4.0/download
+embedded-io 0.6.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/embedded-io/0.6.1/download
 encoding_rs 0.8.42 ((Apache-2.0 OR MIT) AND BSD-3-Clause): https://crates.io/api/v1/crates/encoding_rs/0.8.42/download
 enum-map 3.1.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/enum-map/3.1.0/download
 enum-map-derive 1.0.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/enum-map-derive/1.0.1/download
-epaint 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
-epaint_default_fonts 0.37.0 ((MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0): git+https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc799681571963842f95b55a6b68431b15a
+epaint 0.37.0 (MIT OR Apache-2.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
+epaint_default_fonts 0.37.0 ((MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0): git+https://github.com/storytold/egui.git?rev=b9770908e0f304896f9658d239a7b29cf8af1564#b9770908e0f304896f9658d239a7b29cf8af1564
 equivalent 1.0.2 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/equivalent/1.0.2/download
 euclid 0.22.14 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/euclid/0.22.14/download
 extended 0.1.0 (MIT): https://crates.io/api/v1/crates/extended/0.1.0/download
@@ -94,6 +126,7 @@ futures-macro 0.3.34 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/future
 futures-task 0.3.34 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/futures-task/0.3.34/download
 futures-util 0.3.34 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/futures-util/0.3.34/download
 getrandom 0.3.4 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/getrandom/0.3.4/download
+getrandom 0.4.3 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/getrandom/0.4.3/download
 gif 0.14.2 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/gif/0.14.2/download
 glifo 0.3.0 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/glifo/0.3.0/download
 glow 0.17.0 (MIT OR Apache-2.0 OR Zlib): https://crates.io/api/v1/crates/glow/0.17.0/download
@@ -107,7 +140,10 @@ i_key_sort 0.12.0 (MIT): https://crates.io/api/v1/crates/i_key_sort/0.12.0/downl
 i_overlay 9.1.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/i_overlay/9.1.0/download
 i_shape 5.0.0 (MIT): https://crates.io/api/v1/crates/i_shape/5.0.0/download
 i_tree 0.20.0 (MIT): https://crates.io/api/v1/crates/i_tree/0.20.0/download
+icu_calendar 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_calendar/2.3.0/download
+icu_collator 2.3.1 (Unicode-3.0): https://crates.io/api/v1/crates/icu_collator/2.3.1/download
 icu_collections 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_collections/2.3.0/download
+icu_datetime 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_datetime/2.3.0/download
 icu_decimal 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_decimal/2.3.0/download
 icu_locale_core 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_locale_core/2.3.0/download
 icu_locale_fallback 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_locale_fallback/2.3.0/download
@@ -121,18 +157,22 @@ icu_properties_data 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_pro
 icu_provider 2.3.1 (Unicode-3.0): https://crates.io/api/v1/crates/icu_provider/2.3.1/download
 icu_provider_adapters 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_provider_adapters/2.3.0/download
 icu_provider_blob 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_provider_blob/2.3.0/download
+icu_time 2.3.0 (Unicode-3.0): https://crates.io/api/v1/crates/icu_time/2.3.0/download
 image 0.25.10 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/image/0.25.10/download
 image-webp 0.2.4 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/image-webp/0.2.4/download
 imagesize 0.14.0 (MIT): https://crates.io/api/v1/crates/imagesize/0.14.0/download
+imagesize 0.15.0 (MIT): https://crates.io/api/v1/crates/imagesize/0.15.0/download
 indexmap 2.14.2 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/indexmap/2.14.2/download
+inventory 0.3.25 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/inventory/0.3.25/download
 itertools 0.15.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/itertools/0.15.0/download
 itoa 1.0.18 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/itoa/1.0.18/download
 js-sys 0.3.106 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/js-sys/0.3.106/download
-krilla 0.8.2 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=6e03f65bf45181db77ba6229716e6624db9eb25b#6e03f65bf45181db77ba6229716e6624db9eb25b
+krilla 0.8.2 (MIT OR Apache-2.0): git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21
 kurbo 0.13.1 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/kurbo/0.13.1/download
 lazy_static 1.5.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/lazy_static/1.5.1/download
 libm 0.2.16 (MIT): https://crates.io/api/v1/crates/libm/0.2.16/download
 linebender_resource_handle 0.1.1 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/linebender_resource_handle/0.1.1/download
+linesweeper 0.5.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/linesweeper/0.5.0/download
 litemap 0.8.3 (Unicode-3.0): https://crates.io/api/v1/crates/litemap/0.8.3/download
 litrs 1.0.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/litrs/1.0.0/download
 lock_api 0.4.14 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/lock_api/0.4.14/download
@@ -154,6 +194,7 @@ parking_lot_core 0.9.12 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/par
 pdf-writer 0.15.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/pdf-writer/0.15.0/download
 peniko 0.6.1 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/peniko/0.6.1/download
 percent-encoding 2.3.2 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/percent-encoding/2.3.2/download
+pico-args 0.5.0 (MIT): https://crates.io/api/v1/crates/pico-args/0.5.0/download
 pin-project 1.1.13 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/pin-project/1.1.13/download
 pin-project-internal 1.1.13 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/pin-project-internal/1.1.13/download
 pin-project-lite 0.2.17 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/pin-project-lite/0.2.17/download
@@ -161,12 +202,15 @@ png 0.18.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/png/0.18.1/downl
 polycool 0.4.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/polycool/0.4.0/download
 postcard 1.1.3 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/postcard/1.1.3/download
 potential_utf 0.1.6 (Unicode-3.0): https://crates.io/api/v1/crates/potential_utf/0.1.6/download
+proc-macro-crate 3.5.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/proc-macro-crate/3.5.0/download
 proc-macro2 1.0.107 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/proc-macro2/1.0.107/download
 profiling 1.0.18 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/profiling/1.0.18/download
+profiling-procmacros 1.0.18 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/profiling-procmacros/1.0.18/download
 pxfm 0.1.30 (BSD-3-Clause OR Apache-2.0): https://crates.io/api/v1/crates/pxfm/0.1.30/download
 quick-error 2.0.1 (MIT/Apache-2.0): https://crates.io/api/v1/crates/quick-error/2.0.1/download
 quick-xml 0.41.0 (MIT): https://crates.io/api/v1/crates/quick-xml/0.41.0/download
 quote 1.0.47 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/quote/1.0.47/download
+rand_core 0.10.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/rand_core/0.10.1/download
 raw-window-handle 0.6.2 (MIT OR Apache-2.0 OR Zlib): https://crates.io/api/v1/crates/raw-window-handle/0.6.2/download
 rayon 1.12.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/rayon/1.12.0/download
 rayon-core 1.13.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/rayon-core/1.13.0/download
@@ -174,12 +218,16 @@ read-fonts 0.39.2 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/read-font
 read-fonts 0.41.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/read-fonts/0.41.0/download
 read-fonts 0.43.3 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/read-fonts/0.43.3/download
 read-fonts 0.44.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/read-fonts/0.44.0/download
+resvg 0.48.1 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/resvg/0.48.1/download
 rfd 0.17.2 (MIT): https://crates.io/api/v1/crates/rfd/0.17.2/download
+rgb 0.8.53 (MIT): https://crates.io/api/v1/crates/rgb/0.8.53/download
+roxmltree 0.21.2 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/roxmltree/0.21.2/download
 rustc-hash 1.1.0 (Apache-2.0/MIT): https://crates.io/api/v1/crates/rustc-hash/1.1.0/download
 rustc-hash 2.1.3 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/rustc-hash/2.1.3/download
 rustversion 1.0.23 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/rustversion/1.0.23/download
 rustybuzz 0.20.1 (MIT): https://crates.io/api/v1/crates/rustybuzz/0.20.1/download
 ryu 1.0.23 (Apache-2.0 OR BSL-1.0): https://crates.io/api/v1/crates/ryu/1.0.23/download
+scoped-tls 1.0.1 (MIT/Apache-2.0): https://crates.io/api/v1/crates/scoped-tls/1.0.1/download
 scopeguard 1.2.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/scopeguard/1.2.0/download
 self_cell 1.3.0 (Apache-2.0 OR GPL-2.0-only): https://crates.io/api/v1/crates/self_cell/1.3.0/download
 send_wrapper 0.6.0 (MIT/Apache-2.0): https://crates.io/api/v1/crates/send_wrapper/0.6.0/download
@@ -189,6 +237,7 @@ serde_derive 1.0.229 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/serde_
 serde_json 1.0.154 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/serde_json/1.0.154/download
 serde_spanned 1.1.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/serde_spanned/1.1.1/download
 simd-adler32 0.3.10 (MIT): https://crates.io/api/v1/crates/simd-adler32/0.3.10/download
+simplecss 0.2.2 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/simplecss/0.2.2/download
 siphasher 1.0.4 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/siphasher/1.0.4/download
 skrifa 0.42.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/skrifa/0.42.1/download
 skrifa 0.44.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/skrifa/0.44.0/download
@@ -202,6 +251,7 @@ stable_deref_trait 1.2.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/st
 static_assertions 1.1.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/static_assertions/1.1.0/download
 strict-num 0.1.1 (MIT): https://crates.io/api/v1/crates/strict-num/0.1.1/download
 subsetter 0.2.6 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/subsetter/0.2.6/download
+svgtypes 0.16.2 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/svgtypes/0.16.2/download
 symphonia 0.5.5 (MPL-2.0): https://crates.io/api/v1/crates/symphonia/0.5.5/download
 symphonia-bundle-flac 0.5.5 (MPL-2.0): https://crates.io/api/v1/crates/symphonia-bundle-flac/0.5.5/download
 symphonia-bundle-mp3 0.5.5 (MPL-2.0): https://crates.io/api/v1/crates/symphonia-bundle-mp3/0.5.5/download
@@ -227,10 +277,12 @@ thiserror 2.0.21 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/thiserror/
 thiserror-impl 2.0.21 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/thiserror-impl/2.0.21/download
 thread_local 1.1.10 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/thread_local/1.1.10/download
 tiff 0.11.3 (MIT): https://crates.io/api/v1/crates/tiff/0.11.3/download
+tiny-skia 0.12.0 (BSD-3-Clause): https://crates.io/api/v1/crates/tiny-skia/0.12.0/download
 tiny-skia-path 0.12.0 (BSD-3-Clause): https://crates.io/api/v1/crates/tiny-skia-path/0.12.0/download
 tinystr 0.8.4 (Unicode-3.0): https://crates.io/api/v1/crates/tinystr/0.8.4/download
 toml 1.1.6+spec-1.1.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/toml/1.1.6+spec-1.1.0/download
 toml_datetime 1.1.1+spec-1.1.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/toml_datetime/1.1.1+spec-1.1.0/download
+toml_edit 0.25.15+spec-1.1.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/toml_edit/0.25.15+spec-1.1.0/download
 toml_parser 1.1.3+spec-1.1.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/toml_parser/1.1.3+spec-1.1.0/download
 toml_writer 1.1.2+spec-1.1.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/toml_writer/1.1.2+spec-1.1.0/download
 tracing 0.1.44 (MIT): https://crates.io/api/v1/crates/tracing/0.1.44/download
@@ -238,6 +290,8 @@ tracing-attributes 0.1.31 (MIT): https://crates.io/api/v1/crates/tracing-attribu
 tracing-core 0.1.36 (MIT): https://crates.io/api/v1/crates/tracing-core/0.1.36/download
 ttf-parser 0.25.1 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/ttf-parser/0.25.1/download
 type-map 0.5.1 (MIT/Apache-2.0): https://crates.io/api/v1/crates/type-map/0.5.1/download
+typed-path 0.13.0 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/typed-path/0.13.0/download
+typeid 1.0.3 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/typeid/1.0.3/download
 unicode-bidi 0.3.18 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/unicode-bidi/0.3.18/download
 unicode-bidi-mirroring 0.4.0 (MIT/Apache-2.0): https://crates.io/api/v1/crates/unicode-bidi-mirroring/0.4.0/download
 unicode-ccc 0.4.0 (MIT/Apache-2.0): https://crates.io/api/v1/crates/unicode-ccc/0.4.0/download
@@ -248,9 +302,12 @@ unicode-properties 0.1.4 (MIT/Apache-2.0): https://crates.io/api/v1/crates/unico
 unicode-script 0.5.8 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/unicode-script/0.5.8/download
 unicode-segmentation 1.13.3 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/unicode-segmentation/1.13.3/download
 unicode-width 0.2.2 (MIT OR Apache-2.0): https://crates.io/api/v1/crates/unicode-width/0.2.2/download
+usvg 0.48.1 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/usvg/0.48.1/download
 utf16_iter 1.0.5 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/utf16_iter/1.0.5/download
 utf8_iter 1.0.4 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/utf8_iter/1.0.4/download
 uuid 1.27.0 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/uuid/1.27.0/download
+vectorcraft-geom 0.18.0 (MIT OR Apache-2.0): git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e
+vectorcraft-pathops 0.18.0 (MIT OR Apache-2.0): git+https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b8788ebcb420d69449199cbdf323888d27e
 vello_common 0.2.0 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/vello_common/0.2.0/download
 vello_cpu 0.2.0 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/vello_cpu/0.2.0/download
 version_check 0.9.5 (MIT/Apache-2.0): https://crates.io/api/v1/crates/version_check/0.9.5/download
@@ -280,12 +337,12 @@ zerocopy 0.8.61 (BSD-2-Clause OR Apache-2.0 OR MIT): https://crates.io/api/v1/cr
 zerocopy-derive 0.8.61 (BSD-2-Clause OR Apache-2.0 OR MIT): https://crates.io/api/v1/crates/zerocopy-derive/0.8.61/download
 zerofrom 0.1.8 (Unicode-3.0): https://crates.io/api/v1/crates/zerofrom/0.1.8/download
 zerofrom-derive 0.1.8 (Unicode-3.0): https://crates.io/api/v1/crates/zerofrom-derive/0.1.8/download
+zeroize 1.9.1 (Apache-2.0 OR MIT): https://crates.io/api/v1/crates/zeroize/1.9.1/download
 zerotrie 0.2.5 (Unicode-3.0): https://crates.io/api/v1/crates/zerotrie/0.2.5/download
 zerovec 0.11.8 (Unicode-3.0): https://crates.io/api/v1/crates/zerovec/0.11.8/download
 zerovec-derive 0.11.6 (Unicode-3.0): https://crates.io/api/v1/crates/zerovec-derive/0.11.6/download
-zip 3.0.0 (MIT): https://crates.io/api/v1/crates/zip/3.0.0/download
+zip 9.1.0 (MIT): https://crates.io/api/v1/crates/zip/9.1.0/download
 zlib-rs 0.6.8 (Zlib): https://crates.io/api/v1/crates/zlib-rs/0.6.8/download
 zmij 1.0.23 (MIT): https://crates.io/api/v1/crates/zmij/1.0.23/download
-zopfli 0.8.3 (Apache-2.0): https://crates.io/api/v1/crates/zopfli/0.8.3/download
 zune-core 0.5.3 (MIT OR Apache-2.0 OR Zlib): https://crates.io/api/v1/crates/zune-core/0.5.3/download
 zune-jpeg 0.5.15 (MIT OR Apache-2.0 OR Zlib): https://crates.io/api/v1/crates/zune-jpeg/0.5.15/download

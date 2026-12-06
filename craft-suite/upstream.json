@@ -5,9 +5,9 @@
     "plugin_version": "0.8.4"
   },
   "deckcraft": {
-    "tag": "v0.18.1",
-    "commit": "7cc73ab1895ed2e30c8afbcada20c70b9ea0a440",
-    "plugin_version": "0.8.4"
+    "tag": "v0.20.0",
+    "commit": "99f845c691382f9d6e38d224cd19b617ac49096d",
+    "plugin_version": "0.8.5"
   },
   "gridcraft": {
     "tag": "v0.19.1",
