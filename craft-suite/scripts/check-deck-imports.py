@@ -32,9 +32,9 @@ mutations = [
     ("fill-target", "crates/ui-egui/src/panels/format_shape.rs",
      'app.pick_and_run("picture", "shape.fill", &json!({"ids": ids}))',
      'app.pick_and_run("picture", "shape.fill", &json!({}))', 1),
-    ("macro-rejection", "crates/pptx/src/opc.rs",
+    ("macro-rejection", "crates/pptx/src/lib.rs",
      'return Err(PptxError::Unsupported("Macro-enabled presentations are not supported".into()));',
-     'let _unsupported_macro = true;', 2),
+     'let _unsupported_macro = true;', 1),
 ]
 for label, name, old, new, count in mutations:
     path = source / name
