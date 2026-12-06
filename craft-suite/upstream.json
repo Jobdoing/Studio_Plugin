@@ -1,8 +1,8 @@
 {
   "wordcraft": {
-    "tag": "v0.20.1",
-    "commit": "f2e6403b9cf5284ea13101187aa365842a438f8e",
-    "plugin_version": "0.8.4"
+    "tag": "v0.18.1",
+    "commit": "079f478bd85df7bcc567e3bafa7d7219096f9c3c",
+    "plugin_version": "0.8.3"
   },
   "deckcraft": {
     "tag": "v0.18.1",
