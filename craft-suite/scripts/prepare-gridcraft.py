@@ -1,4 +1,4 @@
-"""Apply the Studio integration to GridCraft v0.19.1."""
+"""Apply the Studio integration to GridCraft v0.20.0."""
 import shutil
 import sys
 import hashlib
@@ -16,27 +16,27 @@ for name, digest in {
 
 # Reject a different upstream tree before changing any file, including sliced rewrites.
 expected = {
-    "crates/ui-egui/src/control.rs": "707e845170b50eddbfde2b8bc3eb996a6e4bc294c44b887e172bc7266168ce38",
-    'apps/gridcraft-web/src/web.rs': 'eaa4a96ca602219edc38fd43ae5c90e1a0d31b25815ad939bd75cd2d5ab3d4fc',
-    'crates/ui-egui/src/lib.rs': 'acec56ce6d9d8ed33245f9448d554ed62403e2571ffc88a2a70383101a0f8ab6',
-    'crates/ui-egui/src/backstage.rs': '1eaf0c15a8b387dd0e659de62f5f8f3ca718fb0e159cbc9aedb742f7fa59da65',
-    'crates/ui-egui/src/dialogs.rs': 'e4eb60333fb4d5f4f26c4295c78c636d1eef511a0a4b332c9abc300bcbaa57e1',
-    'crates/ui-egui/src/ribbon.rs': '10670d745f0c4bacbb7e5a273ace8df5a02d1fe182b66c62e313f34dd64072a0',
-    'crates/ui-egui/src/theme.rs': '22c5312977a9e42f7595eeac27f52ad3bad95aa94db57ff6f55c2deda488ec6b',
+    "crates/ui-egui/src/control.rs": "6dbf786c6e0b9f73f09bd8b254d6850425cc6f0fc171ba6588fe831e3791e9e1",
+    'apps/gridcraft-web/src/web.rs': 'edeccd19e81fa08ddab715f2ce5476d75d97430accdb55a2f341c2bbbe922b91',
+    'crates/ui-egui/src/lib.rs': '845677abaa9233c7d56dff5ae2ee96b11f93fdefde66095fa41a7d5e624f3095',
+    'crates/ui-egui/src/backstage.rs': '0a0c653135fac4b09396151d64e87babd6d1fd2c018c146b0fbc94a899caed41',
+    'crates/ui-egui/src/dialogs.rs': '846c1e5724e2307adf0b465737031c801f01455879c580b8da9b7db63594b833',
+    'crates/ui-egui/src/ribbon.rs': '21ee2696d09336b15b9d17756a4cb78a56b6175c8e0c6e3d16f8e56290b0cc34',
+    'crates/ui-egui/src/theme.rs': 'cec33755fe5c8d162389d8d1f72a312002c0de05fa7aefd9334565678c197522',
     'apps/gridcraft-web/index.html': 'b92b0a676c6b6e98b1a61f48024e007eb9045f8298cb9c9e8c1b0116cdfaeb13',
     'crates/ui-egui/src/services.rs': 'b2853b65102c1b67c7ef41fe2ffe515e97960f5faf7b448df4b4d644500551a1',
-    'crates/ui-egui/src/app.rs': 'd98863561e3bb561683fa029fc44abf4469bbce19f41fbf152062fe017353190',
-    'crates/ui-egui/src/app/commands.rs': '13d2b338fe6feef7be4b862dec8dd9f876f7fadd2a8c9e7c4c3bfe2c767510e3',
-    'crates/ui-egui/src/app/files.rs': '4f3f3dbb6ac2fcd5fe93a1ff3072f02192b80bad99c682fa6e4be257cd42345d',
-    'crates/ui-egui/src/app/quit.rs': 'f8bbd4727501101a36c82ef94ef8d22bccecf76153bfe2558855d091c09df54f',
-    'crates/ui-egui/src/dialogs/show.rs': '1b5eb08223c3d9c5e18a5a2daaab4d51eef19ea8050fb3e2612db9ac6c1455bd',
-    'crates/ui-egui/src/backstage/options.rs': '7460a5ac545c813e6bc876c50a7ae3ed6b6dab09db7fbfee8041529416847906',
-    'crates/ui-egui/src/ribbon/title_bar.rs': '51b8d73a52e5ac2b9d84d7475a4e6ec7e71389edc3a1c1ca57b89a816dceae75',
+    'crates/ui-egui/src/app.rs': 'bf19e7522f64e3cd9462247ef6699079f0aad0eef158ce1c3fa041d17e045f12',
+    'crates/ui-egui/src/app/commands.rs': '043305b81421fdbba009654d93f7894a60d3c12474f295e775f8526c0b0e6434',
+    'crates/ui-egui/src/app/files.rs': 'b30cf0998a9676e663f2312e351d9011ba8db3751dd7d5eeb84bdbf35b417a29',
+    'crates/ui-egui/src/app/quit.rs': 'b2c8a456292cee509b46eccc68835fd78b5db73c96f166d1c9082323fb2d76f0',
+    'crates/ui-egui/src/dialogs/show.rs': 'c7dbaa258c29059d36955dd44b1f0c3e2782bd23a6fc91d0b6cbbb05a94c1af9',
+    'crates/ui-egui/src/backstage/options.rs': 'd62dbc7d8e6781db2e39fb4cd63e6a99d833dbd6d9823f34ccf5e24e5b32a1bb',
+    'crates/ui-egui/src/ribbon/title_bar.rs': '94571289db7ac9e4993b667f3d1ccb91163ac0001b01e57ebff0c98dfb6591e7',
     'crates/ui-egui/src/theme/font_fallback.rs': 'd1e5ffd9ff2700f99261c0bd60e143c27bf49d00ddc375cccac74dcb64251df2',
 }
 for name, digest in expected.items():
     if hashlib.sha256((source / name).read_bytes()).hexdigest() != digest:
-        raise RuntimeError(f'Expected unmodified GridCraft v0.19.1: {name}')
+        raise RuntimeError(f'Expected unmodified GridCraft v0.20.0: {name}')
 
 
 def patch(path, changes):
@@ -98,7 +98,7 @@ patch('crates/ui-egui/src/services.rs', [
     ('pub struct Services {', 'pub struct Services {\n    pub studio_saves: Option<crate::studio_save::AsyncSaves>,'),
 ])
 patch('crates/ui-egui/src/app/commands.rs', [
-    ('    pub(super) fn alert(&mut self, e: String) {', '    pub(crate) fn alert(&mut self, e: String) {'),
+    # Upstream v0.20.0 already exposes `alert` to the crate.
     ('        if let Some(r) = self.run_ui_command(id, &params) {', '''        if self.services.studio_saves.is_some() && matches!(id, "file.save" | "file.saveAs") {
             return self.save_to_studio(params.get("path").and_then(Json::as_str), params.get("studioClose").and_then(Json::as_bool).unwrap_or(false), params.get("studioCopy").and_then(Json::as_bool).unwrap_or(false));
         }

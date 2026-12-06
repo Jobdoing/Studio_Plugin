@@ -1,3 +1,5 @@
+diff --git a/apps/gridcraft-web/index.html b/apps/gridcraft-web/index.html
+index 2e7fdf6..fda41c7 100644
 --- a/apps/gridcraft-web/index.html
 +++ b/apps/gridcraft-web/index.html
 @@ -1,5 +1,5 @@
@@ -7,9 +9,11 @@
  <head>
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1">
+diff --git a/apps/gridcraft-web/src/web.rs b/apps/gridcraft-web/src/web.rs
+index d28a5bd..a41616b 100644
 --- a/apps/gridcraft-web/src/web.rs
 +++ b/apps/gridcraft-web/src/web.rs
-@@ -70,7 +70,7 @@
+@@ -71,7 +71,7 @@ pub fn start() {
                              _ => {}
                          }
                      }
@@ -18,9 +22,11 @@
                      // Preferences from an earlier visit (#1562), as the desktop app reads `ui.json`
                      // and `prefs.json`; a saved language replaces the browser's.
                      let (stored_ui, stored_prefs) = (stored(crate::prefs::UI_KEY), stored(crate::prefs::PREFS_KEY));
+diff --git a/crates/ui-egui/src/backstage/options.rs b/crates/ui-egui/src/backstage/options.rs
+index 64a5738..ece452a 100644
 --- a/crates/ui-egui/src/backstage/options.rs
 +++ b/crates/ui-egui/src/backstage/options.rs
-@@ -29,7 +29,7 @@
+@@ -29,7 +29,7 @@ pub(super) fn options(app: &mut SheetApp, ui: &mut Ui) {
      section(ui, lang, "Options|Save");
      let mut autosave = app.ui.autosave;
      if app.services.studio_saves.is_some() {
@@ -29,9 +35,11 @@
      }
      if ui.add_enabled(app.services.studio_saves.is_none(), egui::Checkbox::new(&mut autosave, lang.tr("Save .xlsx workbooks automatically after every change"))).changed() {
          app.toggle_autosave();
+diff --git a/crates/ui-egui/src/code_editor.rs b/crates/ui-egui/src/code_editor.rs
+index 589c22e..722ac65 100644
 --- a/crates/ui-egui/src/code_editor.rs
 +++ b/crates/ui-egui/src/code_editor.rs
-@@ -716,7 +716,8 @@
+@@ -716,7 +716,8 @@ pub fn code_field(ui: &mut Ui, id: egui::Id, text: &mut String, options: &FieldO
      let out = scrolled.inner;
      // The field has no visible label; name it for screen readers and the strict kittest
      // accessibility check.
@@ -41,9 +49,11 @@
      if edited.is_some() {
          response.mark_changed();
      }
+diff --git a/crates/ui-egui/src/control_ui.rs b/crates/ui-egui/src/control_ui.rs
+index f099752..b93c7ef 100644
 --- a/crates/ui-egui/src/control_ui.rs
 +++ b/crates/ui-egui/src/control_ui.rs
-@@ -45,6 +45,7 @@
+@@ -45,6 +45,7 @@ fn cell_point(geo: &Geo, sh: &Sheet, p: Pos2) -> (CellRef, f32, f32) {
  /// Insert › Controls placement: while a kind is armed, a drag on the grid draws the control and a
  /// click places it at its default size. Escape disarms. True when it used the pointer.
  pub fn place(app: &mut SheetApp, ui: &Ui, resp: &egui::Response, geo: &Geo, sh: &Sheet) -> bool {
@@ -51,7 +61,7 @@
      let Some(kind) = app.grid.placing else {
          app.grid.place_start = None;
          return false;
-@@ -96,7 +97,7 @@
+@@ -96,7 +97,7 @@ pub fn place(app: &mut SheetApp, ui: &Ui, resp: &egui::Response, geo: &Geo, sh:
                  }
              }
          }
@@ -60,7 +70,7 @@
      }
      true
  }
-@@ -163,15 +164,15 @@
+@@ -163,15 +164,15 @@ pub fn press(app: &mut SheetApp, params: Json) {
      let bound = press_binding(app, &params);
      let Err(e) = app.run("control.press", params.clone()) else { return };
      let (text, choices) = if let Some(q) = approve_text(&e) {
@@ -80,15 +90,15 @@
          return;
      };
      app.open_dialog("controlQuestion", json!({"text": text, "params": params, "choices": choices, "bound": bound}));
-@@ -190,6 +191,7 @@
-
+@@ -190,6 +191,7 @@ pub fn open_question(params: &Json) -> Option<Dialog> {
+ 
  /// The prompt [`press`] opens: the question, a button per answer, and Cancel.
  pub fn question_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      ui.label(val(d, "text"));
      ui.add_space(8.0);
      let choices: Vec<(String, Json)> = d
-@@ -219,11 +221,11 @@
+@@ -219,11 +221,11 @@ pub fn question_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &m
          let now = press_binding(app, &params);
          if asked.is_none() || asked != now.as_deref() {
              let why = if now.is_none() {
@@ -103,14 +113,14 @@
              return;
          }
          if let (Some(p), Some(x)) = (params.as_object_mut(), extra.as_object()) {
-@@ -272,22 +274,26 @@
+@@ -272,22 +274,26 @@ pub fn open_assign(app: &SheetApp, params: &Json) -> Option<Dialog> {
              v["macro"] = json!(macros(app).first().map(|m| m.0.clone()).unwrap_or_default());
          }
      }
 -    Some(Dialog::custom("assignAction", &format!("Assign Action: {}", c.display_name()), v))
 +    Some(Dialog::custom("assignAction", &if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Assign Action: {}", &[("0", format!("{}", c.display_name()))]) } else { format!("Assign Action: {}", c.display_name()) }, v))
  }
-
+ 
  /// The `control.assign` params the dialog describes, or why it can't yet.
  pub fn assign_params(d: &Dialog) -> Result<Json, String> {
 +    assign_params_for_language(d, crate::i18n::Language::En)
@@ -133,7 +143,7 @@
          };
          if !params.is_object() {
              return Err("The parameters must be a JSON object, such as {\"range\": \"A1:B2\"}.".into());
-@@ -296,11 +302,11 @@
+@@ -296,11 +302,11 @@ pub fn assign_params(d: &Dialog) -> Result<Json, String> {
      }
      let name = val(d, "macro");
      if name.trim().is_empty() {
@@ -147,9 +157,9 @@
      }
      Ok(json!({"id": id, "macro": name.trim(), "input": input.trim(), "output": val(d, "output").trim()}))
  }
-@@ -326,24 +332,25 @@
+@@ -326,24 +332,25 @@ fn text_field(ui: &mut Ui, d: &mut Dialog, key: &str, width: f32) {
  }
-
+ 
  pub fn assign_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
@@ -177,7 +187,7 @@
                  }
                  for (n, desc) in &macros {
                      let r =
-@@ -358,24 +365,24 @@
+@@ -358,24 +365,24 @@ pub fn assign_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
          d.values.insert("macro".into(), json!(name));
          ui.add_space(4.0);
          let mut input = val(d, "input");
@@ -208,7 +218,7 @@
          egui::Frame::NONE.fill(t.input_bg).stroke(Stroke::new(1.0, t.input_border)).inner_margin(2.0).show(ui, |ui| {
              ui.set_min_size(vec2(ui.available_width(), 130.0));
              egui::ScrollArea::vertical().max_height(130.0).show(ui, |ui| {
-@@ -392,12 +399,12 @@
+@@ -392,12 +399,12 @@ pub fn assign_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
          if !doc.is_empty() {
              ui.label(egui::RichText::new(doc).small().color(t.text_dim));
          }
@@ -223,8 +233,8 @@
      if let Some(p) = &problem {
          ui.label(egui::RichText::new(p).color(t.danger));
      }
-@@ -422,11 +429,11 @@
-
+@@ -422,11 +429,11 @@ fn ok_cancel(ui: &mut Ui, enabled: bool) -> (bool, bool) {
+ 
  /// Runs `control.assign` from the dialog. False (with the error shown) when it failed.
  fn assign(app: &mut SheetApp, d: &Dialog) -> bool {
 -    let result = assign_params(d).and_then(|params| app.run("control.assign", params).map_err(|e| crate::clean_error(&e)));
@@ -237,16 +247,16 @@
              false
          }
      }
-@@ -455,7 +462,7 @@
+@@ -455,7 +462,7 @@ pub fn open_format(app: &SheetApp, params: &Json) -> Option<Dialog> {
          "print": c.print,
          "locked": c.locked,
      });
--    let title = if text_only { "Edit Text".to_string() } else { format!("Format Control: {}", c.display_name()) };
-+    let title = if text_only { app.ui.language.tr("Edit Text").to_string() } else { if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Format Control: {}", &[("0", format!("{}", c.display_name()))]) } else { format!("Format Control: {}", c.display_name()) } };
+-    let title = if text_only { "Edit Text".to_string() } else { app.ui.language.tr_fill("Format Control: {name}", &[("name", &c.display_name())]) };
++    let title = if text_only { app.ui.language.tr("Edit Text").to_string() } else { app.ui.language.tr_fill("Format Control: {name}", &[("name", &c.display_name())]) };
      Some(Dialog::custom("formatControl", &title, v))
  }
-
-@@ -466,8 +473,8 @@
+ 
+@@ -466,8 +473,8 @@ fn whole(text: &str) -> Option<u32> {
  /// The `control.format` params the dialog describes, or the first problem with them (the same
  /// rules the engine checks, so OK is only offered when it will work).
  pub fn format_params(app: &SheetApp, d: &Dialog) -> Result<Json, String> {
@@ -257,7 +267,7 @@
      let flag = |k: &str| d.values.get(k).and_then(Json::as_bool).unwrap_or(false);
      if d.values.get("textOnly").and_then(Json::as_bool) == Some(true) {
          return Ok(json!({"id": id, "text": val(d, "text")}));
-@@ -479,21 +486,21 @@
+@@ -479,21 +486,21 @@ pub fn format_params(app: &SheetApp, d: &Dialog) -> Result<Json, String> {
      }
      let mut draft = c.clone();
      for (key, label, slot) in [
@@ -286,15 +296,15 @@
      }
      out["value"] = json!(value);
      out["link"] = json!(val(d, "link").trim());
-@@ -504,6 +511,7 @@
+@@ -504,6 +511,7 @@ pub fn format_params(app: &SheetApp, d: &Dialog) -> Result<Json, String> {
  }
-
+ 
  pub fn format_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
      let Some(c) = d.values.get("id").and_then(Json::as_u64).and_then(|i| u32::try_from(i).ok()).and_then(|id| control(app, id)) else {
          *open = false;
-@@ -512,16 +520,16 @@
+@@ -512,16 +520,16 @@ pub fn format_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
      let text_only = d.values.get("textOnly").and_then(Json::as_bool) == Some(true);
      if c.kind == ControlKind::Button {
          let mut text = val(d, "text");
@@ -308,15 +318,14 @@
 +            let mut fields = vec![("value", studio_language.tr("Current value:")), ("min", studio_language.tr("Minimum value:")), ("max", studio_language.tr("Maximum value:")), ("step", studio_language.tr("Incremental change:"))];
              if c.kind == ControlKind::Slider {
 -                fields.push(("page", "Page change:"));
--            }
--            fields.push(("link", "Cell link:"));
 +                fields.push(("page", studio_language.tr("Page change:")));
-+            }
+             }
+-            fields.push(("link", "Cell link:"));
 +            fields.push(("link", studio_language.tr("Cell link:")));
              for (key, label) in fields {
                  ui.label(label);
                  text_field(ui, d, key, if key == "link" { 160.0 } else { 90.0 });
-@@ -531,7 +539,7 @@
+@@ -531,7 +539,7 @@ pub fn format_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
          if c.kind == ControlKind::Slider {
              let mut h = d.values.get("horizontal").and_then(Json::as_bool).unwrap_or(true);
              ui.horizontal(|ui| {
@@ -325,7 +334,7 @@
                  ui.radio_value(&mut h, true, "Horizontal");
                  ui.radio_value(&mut h, false, "Vertical");
              });
-@@ -541,12 +549,12 @@
+@@ -541,12 +549,12 @@ pub fn format_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
      if !text_only {
          ui.add_space(4.0);
          ui.horizontal(|ui| {
@@ -340,240 +349,20 @@
              let mut on = d.values.get(key).and_then(Json::as_bool).unwrap_or(true);
              ui.checkbox(&mut on, label);
              d.values.insert(key.into(), json!(on));
-@@ -563,7 +571,7 @@
+@@ -563,7 +571,7 @@ pub fn format_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
      if ok && let Ok(p) = params {
          match app.run("control.format", p) {
              Ok(_) => *open = false,
 -            Err(e) => app.message = Some(("Format Control".into(), crate::clean_error(&e))),
--        }
--    }
--}
 +            Err(e) => app.message = Some((studio_language.tr("Format Control").into(), crate::clean_error(&e))),
-+        }
-+    }
-+}
---- a/crates/ui-egui/src/dialogs/analysis.rs
-+++ b/crates/ui-egui/src/dialogs/analysis.rs
-@@ -323,9 +323,10 @@
- /// Data › Solver › Options: the Solver Options in the Solver Parameters window. OK keeps the
- /// changes for the next solve; Cancel restores them.
- fn solver_options(ui: &mut egui::Ui, d: &mut Dialog, edit: impl Fn(&mut egui::Ui, &mut Dialog, &str, f32, &str)) {
-+    let studio_language = crate::i18n::current(ui.ctx());
-     let mut done = false;
-     egui::Grid::new("solverOptions").num_columns(2).spacing(vec2(8.0, 6.0)).show(ui, |ui| {
--        for (title, keys) in [("All Methods", &SOLVER_OPTIONS[..2]), ("Evolutionary", &SOLVER_OPTIONS[2..])] {
-+        for (title, keys) in [(studio_language.tr("All Methods"), &SOLVER_OPTIONS[..2]), ("Evolutionary", &SOLVER_OPTIONS[2..])] {
-             ui.label(egui::RichText::new(title).strong());
-             ui.end_row();
-             for (key, label, _) in keys {
-@@ -336,7 +337,7 @@
          }
-     });
-     let mut bounds = d.values.get("requireBounds").and_then(Json::as_bool).unwrap_or(true);
--    if ui.checkbox(&mut bounds, "Require Bounds on Variables").changed() {
-+    if ui.checkbox(&mut bounds, studio_language.tr("Require Bounds on Variables")).changed() {
-         d.values.insert("requireBounds".into(), json!(bounds));
      }
-     ui.add_space(8.0);
-@@ -427,7 +428,7 @@
- fn save_solver_model(app: &mut SheetApp, d: &mut Dialog, range: &str, overwrite: bool) {
-     d.values.remove("askModelOverwrite");
-     let note = match app.run("data.solverSaveModel", json!({"to": range.trim(), "model": build_params(d), "overwrite": overwrite})) {
--        Ok(r) => format!("The model was saved to {}.", r.get("range").and_then(Json::as_str).unwrap_or("")),
-+        Ok(r) => if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("The model was saved to {}.", &[("0", format!("{}", r.get("range").and_then(Json::as_str).unwrap_or("")))]) } else { format!("The model was saved to {}.", r.get("range").and_then(Json::as_str).unwrap_or("")) },
-         Err(e) if !overwrite && e.contains(gridcraft_engine::cmd::analysis::OVERWRITE_ERROR) => {
-             d.values.insert("askModelOverwrite".into(), json!(range.trim()));
-             crate::clean_error(&e)
-@@ -442,7 +443,8 @@
- /// Load/Save reads or writes the model on cells of the sheet; Options shows the Solver Options
- /// in the same window.
- pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &mut bool, open: &mut bool) {
--    let lang = crate::i18n::current(ui.ctx());
-+    let studio_language = crate::i18n::current(ui.ctx());
-+    let lang = studio_language;
-     let text = |d: &Dialog, k: &str| d.values.get(k).map(|v| v.as_str().map(str::to_string).unwrap_or_else(|| v.to_string())).unwrap_or_default();
-     let edit = |ui: &mut egui::Ui, d: &mut Dialog, k: &str, width: f32, label: &str| {
-         let mut t = text(d, k);
-@@ -488,7 +490,7 @@
-         });
-     });
-     ui.horizontal(|ui| {
--        ref_edit(app, ui, d, "newLhs", RefLabel::Named("Constraint Cell Reference"), 130.0);
-+        ref_edit(app, ui, d, "newLhs", RefLabel::Named(studio_language.tr("Constraint Cell Reference")), 130.0);
-         let op = text(d, "newOp");
-         craft_ui::ComboBox::from_id_salt("solverOp")
-             .selected_text(op.clone())
-@@ -503,7 +505,7 @@
-             .response
-             .accessible_name(lang.tr("Constraint Operator"));
-         if !matches!(op.as_str(), "int" | "bin") {
--            ref_edit(app, ui, d, "newRhs", RefLabel::Named("Constraint Value"), 130.0);
-+            ref_edit(app, ui, d, "newRhs", RefLabel::Named(studio_language.tr("Constraint Value")), 130.0);
-         }
-         if ui.button("Add").clicked() {
-             let lhs = text(d, "newLhs");
-@@ -558,7 +560,7 @@
-     );
-     ui.add_space(4.0);
-     ui.horizontal(|ui| {
--        if ui.button("Reset All").clicked() && at_home(app, d) {
-+        if ui.button(studio_language.tr("Reset All")).clicked() && at_home(app, d) {
-             match app.run("data.solverReset", json!({})) {
-                 Ok(_) => {
-                     for (k, v) in [
-@@ -586,7 +588,7 @@
-         let shown = d.values.get("modelArea").and_then(Json::as_bool).unwrap_or(false);
-         // Hiding the area ends picking into Model Range, as a box that is not drawn is no longer
-         // picked into (`ref_edit::window_shown`).
--        if ui.selectable_label(shown, "Load/Save").clicked() {
-+        if ui.selectable_label(shown, studio_language.tr("Load/Save")).clicked() {
-             d.values.insert("modelArea".into(), json!(!shown));
-         }
-         if ui.button("Options").clicked() {
-@@ -595,11 +597,11 @@
-     });
-     if d.values.get("modelArea").and_then(Json::as_bool) == Some(true) {
-         ui.horizontal(|ui| {
--            let l = ui.label("Model Range:");
-+            let l = ui.label(studio_language.tr("Model Range:"));
-             ref_edit(app, ui, d, "modelRange", RefLabel::By(l.id), 170.0);
-             let range = text(d, "modelRange");
-             let ready = !range.trim().is_empty();
--            if ui.add_enabled(ready, egui::Button::new("Load")).clicked() && at_home(app, d) {
-+            if ui.add_enabled(ready, egui::Button::new(studio_language.tr("Load"))).clicked() && at_home(app, d) {
-                 d.values.remove("askModelOverwrite");
-                 match app.run("data.solverLoadModel", json!({"from": range.trim()})) {
-                     Ok(r) => {
-@@ -610,7 +612,7 @@
-                                 d.values.insert(k.clone(), if k == "value" { json!(x.to_string()) } else { x.clone() });
-                             }
-                         }
--                        d.values.insert("modelNote".into(), json!("The model was loaded."));
-+                        d.values.insert("modelNote".into(), json!(studio_language.tr("The model was loaded.")));
-                     }
-                     Err(e) => {
-                         d.values.insert("modelNote".into(), json!(crate::clean_error(&e)));
-@@ -629,11 +631,11 @@
-             d.values.remove("modelNote");
-         } else if let Some(asked) = asked {
-             ui.horizontal_wrapped(|ui| {
--                ui.label(format!("{asked} already holds data. Replace it with the model?"));
-+                ui.label(if studio_language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("{asked} already holds data. Replace it with the model?", &[("asked", format!("{}", asked))]) } else { format!("{asked} already holds data. Replace it with the model?") });
-                 if ui.button("Replace").clicked() && at_home(app, d) {
-                     save_solver_model(app, d, &asked, true);
-                 }
--                if ui.button("Don't Replace").clicked() {
-+                if ui.button(studio_language.tr("Don't Replace")).clicked() {
-                     d.values.remove("askModelOverwrite");
-                     d.values.remove("modelNote");
-                 }
-@@ -664,6 +666,7 @@
-
- /// Solver Results: the outcome, and keeping or restoring the variable cells.
- pub(super) fn solver_results(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, open: &mut bool) {
-+    let studio_language = crate::i18n::current(ui.ctx());
-     let message = d.values.get("message").and_then(Json::as_str).unwrap_or("").to_string();
-     ui.label(message);
-     let changed = d.values.get("changed").and_then(Json::as_bool).unwrap_or(false);
-@@ -686,15 +689,15 @@
-     let optimum = d.values.get("status").and_then(Json::as_str).is_some_and(gridcraft_engine::cmd::solver::sensitivity_status);
-     let sensitivity = model_allows && optimum;
-     let why_not = if model_allows {
--        "Needs an optimal or converged solution: Solver stopped before reaching one."
-+        studio_language.tr("Needs an optimal or converged solution: Solver stopped before reaching one.")
-     } else {
--        "Needs Simplex LP or GRG Nonlinear, a Max or Min objective and no integer constraints."
-+        studio_language.tr("Needs Simplex LP or GRG Nonlinear, a Max or Min objective and no integer constraints.")
-     };
-     let offered = |key: &str| key != "sensitivityReport" || sensitivity;
-     if solved {
-         ui.add_space(4.0);
-         ui.label("Reports:");
--        for (key, label) in [("answerReport", "Answer"), ("sensitivityReport", "Sensitivity"), ("limitsReport", "Limits")] {
-+        for (key, label) in [("answerReport", "Answer"), ("sensitivityReport", studio_language.tr("Sensitivity")), ("limitsReport", "Limits")] {
-             let mut on = offered(key) && d.values.get(key).and_then(Json::as_bool).unwrap_or(false);
-             let check = ui.add_enabled(offered(key), egui::Checkbox::new(&mut on, label)).on_disabled_hover_text(why_not);
-             if check.changed() {
---- a/crates/ui-egui/src/dialogs/insert_function.rs
-+++ b/crates/ui-egui/src/dialogs/insert_function.rs
-@@ -5,6 +5,7 @@
- /// a category (Most Recently Used, All or one category), then a function; each hit shows its
- /// category and description. OK starts editing `=NAME(` (or appends to the formula).
- pub(super) fn insert_function(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &mut bool) {
-+    let studio_language = crate::i18n::current(ui.ctx());
-     use crate::function_library::{self as lib, ALL, MOST_RECENTLY_USED};
-     let language = app.ui.language;
-     ui.horizontal(|ui| {
-@@ -33,7 +34,7 @@
-     // (Enter on a row picks it and closes the menu in this frame).
-     let menu_was_open = egui::Popup::is_any_open(ui.ctx());
-     let picker = ui.horizontal(|ui| {
--        let label = ui.label(language.tr("Or select a category:"));
-+        let label = ui.label(language.tr(studio_language.tr("Or select a category:")));
-         craft_ui::ComboBox::from_id_salt("insertFunctionCategory")
-             .width(220.0)
-             .selected_text(language.tr(&category))
-@@ -78,7 +79,7 @@
-     let name_w = rows.iter().map(|(n, _)| ui.painter().layout_no_wrap(n.to_string(), font.clone(), t.text).size().x).fold(0.0_f32, f32::max);
-     egui::ScrollArea::vertical().max_height(260.0).auto_shrink([false, false]).show(ui, |ui| {
-         if rows.is_empty() {
--            ui.label(egui::RichText::new(language.tr("No functions match.")).italics());
-+            ui.label(egui::RichText::new(language.tr(studio_language.tr("No functions match."))).italics());
-         }
-         let row_h = ui.text_style_height(&egui::TextStyle::Body) + 4.0;
-         for (i, (name, category)) in rows.iter().enumerate() {
---- a/crates/ui-egui/src/dialogs/ref_edit.rs
-+++ b/crates/ui-egui/src/dialogs/ref_edit.rs
-@@ -344,7 +344,8 @@
- /// A reference box (RefEdit): a text field that the grid selection fills while it is the box
- /// being picked into, and a button that collapses the dialog to the box or expands it again.
- pub(super) fn ref_edit(app: &SheetApp, ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: RefLabel<'_>, width: f32) {
--    let lang = crate::i18n::current(ui.ctx());
-+    let studio_language = crate::i18n::current(ui.ctx());
-+    let lang = studio_language;
-     let mut s = d.values.get(key).and_then(Json::as_str).unwrap_or("").to_string();
-     let collapsed = d.refs.collapsed.as_deref() == Some(key);
-     ui.horizontal(|ui| {
-@@ -382,7 +383,7 @@
-             }
-         }
-         let t = theme::Tokens::get(ui.ctx());
--        let (icon, tip) = if collapsed { (Icon::Expand, "Expand dialog") } else { (Icon::Collapse, "Collapse dialog") };
-+        let (icon, tip) = if collapsed { (Icon::Expand, studio_language.tr("Expand dialog")) } else { (Icon::Collapse, studio_language.tr("Collapse dialog")) };
-         let b = crate::widgets::icon_button(ui, icon, t.text_dim, tip, vec2(22.0, 20.0));
-         let name = lang.tr(tip).to_string();
-         b.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &name));
---- a/crates/ui-egui/src/dialogs/show.rs
-+++ b/crates/ui-egui/src/dialogs/show.rs
-@@ -528,12 +528,13 @@
  }
-
- pub(super) fn ok_cancel(ui: &mut egui::Ui, confirm: &mut bool, open: &mut bool) {
-+    let studio_language = crate::i18n::current(ui.ctx());
-     ui.add_space(8.0);
-     // A row as tall as the buttons: a right-to-left layout straight in the window takes all the
-     // height it is offered, which stretched every form dialog to the screen's height.
-     ui.horizontal(|ui| {
-         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
--            let lang = crate::i18n::current(ui.ctx());
-+            let lang = studio_language;
-             let t = crate::theme::Tokens::get(ui.ctx());
-             let ok = ui.add(egui::Button::new(egui::RichText::new(format!("   {}   ", lang.tr("OK"))).color(t.on_accent)).fill(t.accent));
-             if ok.clicked() || ui.input(|i| i.key_pressed(Key::Enter)) {
-@@ -594,8 +595,9 @@
-
- /// Draws a dialog's `fields`, editing its values.
- pub(super) fn form_fields(app: &SheetApp, ui: &mut egui::Ui, d: &mut Dialog) {
-+    let studio_language = crate::i18n::current(ui.ctx());
-     // Field labels, choices and notes are English source strings, translated as they are drawn.
--    let lang = crate::i18n::current(ui.ctx());
-+    let lang = studio_language;
-     egui::Grid::new("form").num_columns(1).spacing(vec2(8.0, 6.0)).show(ui, |ui| {
-         for f in d.fields.clone() {
-             match f {
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index f526861..c271c45 100644
 --- a/crates/ui-egui/src/dialogs.rs
 +++ b/crates/ui-egui/src/dialogs.rs
-@@ -292,15 +292,15 @@
+@@ -298,15 +298,15 @@ impl Dialog {
              ),
              "arrangeAll" => Dialog::form(
                  "arrangeAll",
@@ -593,7 +382,7 @@
                  ],
                  json!({"arrange": "tiled", "activeWorkbook": false}),
              ),
-@@ -326,7 +326,7 @@
+@@ -332,7 +332,7 @@ impl Dialog {
                  "rowHeight",
                  "Row Height",
                  "home.rowHeight",
@@ -602,7 +391,7 @@
                  json!({"points": app.session.active().and_then(|d| d.wb.active().map(|s| s.row_height(d.selection.active.row) as f64 * 0.75)).unwrap_or(15.0)}),
              ),
              "columnWidth" => Dialog::form(
-@@ -375,14 +375,14 @@
+@@ -381,14 +381,14 @@ impl Dialog {
                  vec![
                      Password { key: "password", label: "Password (optional):" },
                      Note("Allow all users of this sheet to:".into()),
@@ -621,7 +410,7 @@
                      Check { key: "deleteRows", label: "Delete rows" },
                      Check { key: "sort", label: "Sort" },
                      Check { key: "autofilter", label: "Use AutoFilter" },
-@@ -581,7 +581,7 @@
+@@ -612,7 +612,7 @@ impl Dialog {
                      d.values.insert("tooltip".into(), json!(link.tooltip));
                      d.original_link_text = Some(text);
                      // As in Excel, the dialog on a linked cell edits that link.
@@ -630,7 +419,7 @@
                  }
                  d
              }
-@@ -634,8 +634,8 @@
+@@ -665,8 +665,8 @@ impl Dialog {
                          Number { key: "footer", label: "Footer (in):" },
                          Choice {
                              key: "pageOrder",
@@ -641,7 +430,7 @@
                          },
                      ],
                      json!({"left": left, "right": right, "top": top, "bottom": bottom, "header": header, "footer": footer, "pageOrder": order.id()}),
-@@ -661,7 +661,7 @@
+@@ -692,7 +692,7 @@ impl Dialog {
                  "Remove Duplicates",
                  "data.removeDuplicates",
                  vec![
@@ -650,7 +439,7 @@
                      Check { key: "header", label: "My data has headers" },
                      Text { key: "columnsText", label: "Columns (blank = all, e.g. A,C):" },
                  ],
-@@ -675,7 +675,7 @@
+@@ -706,7 +706,7 @@ impl Dialog {
                      .unwrap_or(sel.clone());
                  let mut d = Dialog::form(
                      "advancedFilter",
@@ -659,7 +448,7 @@
                      "data.advancedFilter",
                      vec![],
                      json!({"action": "inPlace", "range": list, "criteria": "", "copyTo": "", "unique": false}),
-@@ -790,11 +790,11 @@
+@@ -821,11 +821,11 @@ impl Dialog {
                      app.session.active().and_then(|d| d.wb.active().map(|s| (s.summary_below, s.summary_right))).unwrap_or((true, true));
                  Dialog::form(
                      "outlineSettings",
@@ -674,7 +463,7 @@
                      ],
                      json!({"summaryBelow": below, "summaryRight": right}),
                  )
-@@ -850,9 +850,9 @@
+@@ -881,9 +881,9 @@ impl Dialog {
                      .unwrap_or_default();
                  Dialog::form(
                      "tableResize",
@@ -686,7 +475,7 @@
                      json!({"table": table, "range": range}),
                  )
              }
-@@ -999,7 +999,7 @@
+@@ -1026,7 +1026,7 @@ impl Dialog {
                      return None;
                  }
                  // OK runs `formulas.pasteName` with the selected `name`, so `ui.dialog.confirm` does too.
@@ -695,9 +484,214 @@
                  dialog.command = Some("formulas.pasteName");
                  // Listed once, when the dialog opens.
                  dialog.result = Some(json!(names));
+diff --git a/crates/ui-egui/src/dialogs/analysis.rs b/crates/ui-egui/src/dialogs/analysis.rs
+index a2e022d..5e4c4e4 100644
+--- a/crates/ui-egui/src/dialogs/analysis.rs
++++ b/crates/ui-egui/src/dialogs/analysis.rs
+@@ -326,9 +326,10 @@ const SOLVER_OPTIONS: [(&str, &str, &str); 7] = [
+ /// Data › Solver › Options: the Solver Options in the Solver Parameters window. OK keeps the
+ /// changes for the next solve; Cancel restores them.
+ fn solver_options(ui: &mut egui::Ui, d: &mut Dialog, edit: impl Fn(&mut egui::Ui, &mut Dialog, &str, f32, &str)) {
++    let studio_language = crate::i18n::current(ui.ctx());
+     let mut done = false;
+     egui::Grid::new("solverOptions").num_columns(2).spacing(vec2(8.0, 6.0)).show(ui, |ui| {
+-        for (title, keys) in [("All Methods", &SOLVER_OPTIONS[..2]), ("Evolutionary", &SOLVER_OPTIONS[2..])] {
++        for (title, keys) in [(studio_language.tr("All Methods"), &SOLVER_OPTIONS[..2]), ("Evolutionary", &SOLVER_OPTIONS[2..])] {
+             ui.label(egui::RichText::new(title).strong());
+             ui.end_row();
+             for (key, label, _) in keys {
+@@ -339,7 +340,7 @@ fn solver_options(ui: &mut egui::Ui, d: &mut Dialog, edit: impl Fn(&mut egui::Ui
+         }
+     });
+     let mut bounds = d.values.get("requireBounds").and_then(Json::as_bool).unwrap_or(true);
+-    if ui.checkbox(&mut bounds, "Require Bounds on Variables").changed() {
++    if ui.checkbox(&mut bounds, studio_language.tr("Require Bounds on Variables")).changed() {
+         d.values.insert("requireBounds".into(), json!(bounds));
+     }
+     ui.add_space(8.0);
+@@ -430,7 +431,7 @@ fn at_home(app: &mut SheetApp, d: &mut Dialog) -> bool {
+ fn save_solver_model(app: &mut SheetApp, d: &mut Dialog, range: &str, overwrite: bool) {
+     d.values.remove("askModelOverwrite");
+     let note = match app.run("data.solverSaveModel", json!({"to": range.trim(), "model": build_params(d), "overwrite": overwrite})) {
+-        Ok(r) => format!("The model was saved to {}.", r.get("range").and_then(Json::as_str).unwrap_or("")),
++        Ok(r) => if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("The model was saved to {}.", &[("0", format!("{}", r.get("range").and_then(Json::as_str).unwrap_or("")))]) } else { format!("The model was saved to {}.", r.get("range").and_then(Json::as_str).unwrap_or("")) },
+         Err(e) if !overwrite && e.contains(gridcraft_engine::cmd::analysis::OVERWRITE_ERROR) => {
+             d.values.insert("askModelOverwrite".into(), json!(range.trim()));
+             crate::clean_error(&e)
+@@ -445,7 +446,8 @@ fn save_solver_model(app: &mut SheetApp, d: &mut Dialog, range: &str, overwrite:
+ /// Load/Save reads or writes the model on cells of the sheet; Options shows the Solver Options
+ /// in the same window.
+ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &mut bool, open: &mut bool) {
+-    let lang = crate::i18n::current(ui.ctx());
++    let studio_language = crate::i18n::current(ui.ctx());
++    let lang = studio_language;
+     let text = |d: &Dialog, k: &str| d.values.get(k).map(|v| v.as_str().map(str::to_string).unwrap_or_else(|| v.to_string())).unwrap_or_default();
+     let edit = |ui: &mut egui::Ui, d: &mut Dialog, k: &str, width: f32, label: &str| {
+         let mut t = text(d, k);
+@@ -491,7 +493,7 @@ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, conf
+         });
+     });
+     ui.horizontal(|ui| {
+-        ref_edit(app, ui, d, "newLhs", RefLabel::Named("Constraint Cell Reference"), 130.0);
++        ref_edit(app, ui, d, "newLhs", RefLabel::Named(studio_language.tr("Constraint Cell Reference")), 130.0);
+         let op = text(d, "newOp");
+         egui::ComboBox::from_id_salt("solverOp")
+             .selected_text(op.clone())
+@@ -506,7 +508,7 @@ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, conf
+             .response
+             .accessible_name(lang.tr("Constraint Operator"));
+         if !matches!(op.as_str(), "int" | "bin") {
+-            ref_edit(app, ui, d, "newRhs", RefLabel::Named("Constraint Value"), 130.0);
++            ref_edit(app, ui, d, "newRhs", RefLabel::Named(studio_language.tr("Constraint Value")), 130.0);
+         }
+         if ui.button("Add").clicked() {
+             let lhs = text(d, "newLhs");
+@@ -561,7 +563,7 @@ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, conf
+     );
+     ui.add_space(4.0);
+     ui.horizontal(|ui| {
+-        if ui.button("Reset All").clicked() && at_home(app, d) {
++        if ui.button(studio_language.tr("Reset All")).clicked() && at_home(app, d) {
+             match app.run("data.solverReset", json!({})) {
+                 Ok(_) => {
+                     for (k, v) in [
+@@ -589,7 +591,7 @@ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, conf
+         let shown = d.values.get("modelArea").and_then(Json::as_bool).unwrap_or(false);
+         // Hiding the area ends picking into Model Range, as a box that is not drawn is no longer
+         // picked into (`ref_edit::window_shown`).
+-        if ui.selectable_label(shown, "Load/Save").clicked() {
++        if ui.selectable_label(shown, studio_language.tr("Load/Save")).clicked() {
+             d.values.insert("modelArea".into(), json!(!shown));
+         }
+         if ui.button("Options").clicked() {
+@@ -598,11 +600,11 @@ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, conf
+     });
+     if d.values.get("modelArea").and_then(Json::as_bool) == Some(true) {
+         ui.horizontal(|ui| {
+-            let l = ui.label("Model Range:");
++            let l = ui.label(studio_language.tr("Model Range:"));
+             ref_edit(app, ui, d, "modelRange", RefLabel::By(l.id), 170.0);
+             let range = text(d, "modelRange");
+             let ready = !range.trim().is_empty();
+-            if ui.add_enabled(ready, egui::Button::new("Load")).clicked() && at_home(app, d) {
++            if ui.add_enabled(ready, egui::Button::new(studio_language.tr("Load"))).clicked() && at_home(app, d) {
+                 d.values.remove("askModelOverwrite");
+                 match app.run("data.solverLoadModel", json!({"from": range.trim()})) {
+                     Ok(r) => {
+@@ -613,7 +615,7 @@ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, conf
+                                 d.values.insert(k.clone(), if k == "value" { json!(x.to_string()) } else { x.clone() });
+                             }
+                         }
+-                        d.values.insert("modelNote".into(), json!("The model was loaded."));
++                        d.values.insert("modelNote".into(), json!(studio_language.tr("The model was loaded.")));
+                     }
+                     Err(e) => {
+                         d.values.insert("modelNote".into(), json!(crate::clean_error(&e)));
+@@ -632,11 +634,11 @@ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, conf
+             d.values.remove("modelNote");
+         } else if let Some(asked) = asked {
+             ui.horizontal_wrapped(|ui| {
+-                ui.label(format!("{asked} already holds data. Replace it with the model?"));
++                ui.label(if studio_language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("{asked} already holds data. Replace it with the model?", &[("asked", format!("{}", asked))]) } else { format!("{asked} already holds data. Replace it with the model?") });
+                 if ui.button("Replace").clicked() && at_home(app, d) {
+                     save_solver_model(app, d, &asked, true);
+                 }
+-                if ui.button("Don't Replace").clicked() {
++                if ui.button(studio_language.tr("Don't Replace")).clicked() {
+                     d.values.remove("askModelOverwrite");
+                     d.values.remove("modelNote");
+                 }
+@@ -667,6 +669,7 @@ pub(super) fn solver(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, conf
+ 
+ /// Solver Results: the outcome, and keeping or restoring the variable cells.
+ pub(super) fn solver_results(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, open: &mut bool) {
++    let studio_language = crate::i18n::current(ui.ctx());
+     let message = d.values.get("message").and_then(Json::as_str).unwrap_or("").to_string();
+     ui.label(message);
+     let changed = d.values.get("changed").and_then(Json::as_bool).unwrap_or(false);
+@@ -689,15 +692,15 @@ pub(super) fn solver_results(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dial
+     let optimum = d.values.get("status").and_then(Json::as_str).is_some_and(gridcraft_engine::cmd::solver::sensitivity_status);
+     let sensitivity = model_allows && optimum;
+     let why_not = if model_allows {
+-        "Needs an optimal or converged solution: Solver stopped before reaching one."
++        studio_language.tr("Needs an optimal or converged solution: Solver stopped before reaching one.")
+     } else {
+-        "Needs Simplex LP or GRG Nonlinear, a Max or Min objective and no integer constraints."
++        studio_language.tr("Needs Simplex LP or GRG Nonlinear, a Max or Min objective and no integer constraints.")
+     };
+     let offered = |key: &str| key != "sensitivityReport" || sensitivity;
+     if solved {
+         ui.add_space(4.0);
+         ui.label("Reports:");
+-        for (key, label) in [("answerReport", "Answer"), ("sensitivityReport", "Sensitivity"), ("limitsReport", "Limits")] {
++        for (key, label) in [("answerReport", "Answer"), ("sensitivityReport", studio_language.tr("Sensitivity")), ("limitsReport", "Limits")] {
+             let mut on = offered(key) && d.values.get(key).and_then(Json::as_bool).unwrap_or(false);
+             let check = ui.add_enabled(offered(key), egui::Checkbox::new(&mut on, label)).on_disabled_hover_text(why_not);
+             if check.changed() {
+diff --git a/crates/ui-egui/src/dialogs/insert_function.rs b/crates/ui-egui/src/dialogs/insert_function.rs
+index 022c7cd..a923909 100644
+--- a/crates/ui-egui/src/dialogs/insert_function.rs
++++ b/crates/ui-egui/src/dialogs/insert_function.rs
+@@ -5,6 +5,7 @@ use super::{Dialog, Json, SheetApp, json, vec2};
+ /// a category (Most Recently Used, All or one category), then a function; each hit shows its
+ /// category and description. OK starts editing `=NAME(` (or appends to the formula).
+ pub(super) fn insert_function(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &mut bool) {
++    let studio_language = crate::i18n::current(ui.ctx());
+     use crate::function_library::{self as lib, ALL, MOST_RECENTLY_USED};
+     let language = app.ui.language;
+     ui.horizontal(|ui| {
+@@ -78,7 +79,7 @@ pub(super) fn insert_function(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dia
+     let name_w = rows.iter().map(|(n, _)| ui.painter().layout_no_wrap(n.to_string(), font.clone(), t.text).size().x).fold(0.0_f32, f32::max);
+     egui::ScrollArea::vertical().max_height(260.0).auto_shrink([false, false]).show(ui, |ui| {
+         if rows.is_empty() {
+-            ui.label(egui::RichText::new(language.tr("No functions match.")).italics());
++            ui.label(egui::RichText::new(language.tr(studio_language.tr("No functions match."))).italics());
+         }
+         let row_h = ui.text_style_height(&egui::TextStyle::Body) + 4.0;
+         for (i, (name, category)) in rows.iter().enumerate() {
+diff --git a/crates/ui-egui/src/dialogs/ref_edit.rs b/crates/ui-egui/src/dialogs/ref_edit.rs
+index b14ab66..53ec032 100644
+--- a/crates/ui-egui/src/dialogs/ref_edit.rs
++++ b/crates/ui-egui/src/dialogs/ref_edit.rs
+@@ -346,7 +346,8 @@ pub(super) fn end_pick(app: &mut SheetApp, d: &mut Dialog) -> Result<(), String>
+ /// A reference box (RefEdit): a text field that the grid selection fills while it is the box
+ /// being picked into, and a button that collapses the dialog to the box or expands it again.
+ pub(super) fn ref_edit(app: &SheetApp, ui: &mut egui::Ui, d: &mut Dialog, key: &str, label: RefLabel<'_>, width: f32) {
+-    let lang = crate::i18n::current(ui.ctx());
++    let studio_language = crate::i18n::current(ui.ctx());
++    let lang = studio_language;
+     let mut s = d.values.get(key).and_then(Json::as_str).unwrap_or("").to_string();
+     let collapsed = d.refs.collapsed.as_deref() == Some(key);
+     ui.horizontal(|ui| {
+@@ -384,7 +385,7 @@ pub(super) fn ref_edit(app: &SheetApp, ui: &mut egui::Ui, d: &mut Dialog, key: &
+             }
+         }
+         let t = theme::Tokens::get(ui.ctx());
+-        let (icon, tip) = if collapsed { (Icon::Expand, "Expand dialog") } else { (Icon::Collapse, "Collapse dialog") };
++        let (icon, tip) = if collapsed { (Icon::Expand, studio_language.tr("Expand dialog")) } else { (Icon::Collapse, studio_language.tr("Collapse dialog")) };
+         let b = crate::widgets::icon_button(ui, icon, t.text_dim, tip, vec2(22.0, 20.0));
+         let name = lang.tr(tip).to_string();
+         b.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &name));
+diff --git a/crates/ui-egui/src/dialogs/show.rs b/crates/ui-egui/src/dialogs/show.rs
+index 6f97d2e..452a8d0 100644
+--- a/crates/ui-egui/src/dialogs/show.rs
++++ b/crates/ui-egui/src/dialogs/show.rs
+@@ -618,8 +618,9 @@ pub(super) fn track_pick(pick: &mut RefPick, r: &egui::Response, typed: bool) {
+ 
+ /// Draws a dialog's `fields`, editing its values.
+ pub(super) fn form_fields(app: &SheetApp, ui: &mut egui::Ui, d: &mut Dialog) {
++    let studio_language = crate::i18n::current(ui.ctx());
+     // Field labels, choices and notes are English source strings, translated as they are drawn.
+-    let lang = crate::i18n::current(ui.ctx());
++    let lang = studio_language;
+     egui::Grid::new("form").num_columns(1).spacing(vec2(8.0, 6.0)).show(ui, |ui| {
+         for f in d.fields.clone() {
+             match f {
+diff --git a/crates/ui-egui/src/equation.rs b/crates/ui-egui/src/equation.rs
+index b7b8625..5d09b75 100644
 --- a/crates/ui-egui/src/equation.rs
 +++ b/crates/ui-egui/src/equation.rs
-@@ -75,14 +75,14 @@
+@@ -75,14 +75,14 @@ pub fn open_editor(app: &SheetApp, params: &Json) -> Option<Dialog> {
                  .and_then(|doc| doc.wb.active())
                  .and_then(|sh| sh.shapes.iter().find(|s| s.id as u64 == id && s.kind == ShapeKind::Equation))
                  .map(|s| s.text.clone())?;
@@ -714,7 +708,7 @@
              d.command = Some("insert.equation");
              d
          }
-@@ -132,6 +132,7 @@
+@@ -196,6 +196,7 @@ fn parse_error_text(lang: crate::i18n::Language, position: Option<usize>, messag
  /// The editor's body: quick-insert buttons, the LaTeX source with its error underlined, a live
  /// preview on a sheet-coloured card, and OK/Cancel.
  pub fn editor(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &mut bool, open: &mut bool) {
@@ -722,7 +716,7 @@
      let _ = app;
      let t = Tokens::get(ui.ctx());
      let edit_id = ui.scope_id().with("equation-source");
-@@ -139,14 +140,14 @@
+@@ -203,14 +204,14 @@ pub fn editor(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &m
      ui.horizontal_wrapped(|ui| {
          ui.spacing_mut().item_spacing = vec2(3.0, 3.0);
          for (label, snippet, tip) in QUICK {
@@ -739,14 +733,7 @@
      let pv = preview(ui.ctx(), ui.scope_id().with("equation-preview"), &text);
      let mark = pv.result.as_ref().err().and_then(|e| e.span.clone()).or_else(|| pv.result.as_ref().err().map(|_| text.len()..text.len()));
      let mark = mark.filter(|_| !text.trim().is_empty());
-@@ -165,13 +166,13 @@
-     match &pv.result {
-         Err(e) if !text.trim().is_empty() => {
-             let msg = match e.char_pos(&text) {
--                Some(p) => format!("Error at character {p}: {}", e.message),
-+                Some(p) => if studio_language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Error at character {p}: {}", &[("p", format!("{}", p)), ("0", format!("{}", e.message))]) } else { format!("Error at character {p}: {}", e.message) },
-                 None => e.message.clone(),
-             };
+@@ -232,7 +233,7 @@ pub fn editor(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &m
              ui.colored_label(t.danger, msg);
          }
          _ => {
@@ -755,7 +742,7 @@
          }
      }
      // The preview card is the sheet's colour, with the sheet's ink, in both themes.
-@@ -186,7 +187,7 @@
+@@ -247,7 +248,7 @@ pub fn editor(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &m
              paint_at(&ui.painter().with_clip_rect(card), o, list, t.cell_text, s);
          }
          _ => {
@@ -764,7 +751,7 @@
              ui.painter().text(card.center(), egui::Align2::CENTER_CENTER, hint, theme::ui_font(12.0), t.sheet_control_text);
          }
      }
-@@ -194,15 +195,15 @@
+@@ -255,15 +256,15 @@ pub fn editor(app: &mut SheetApp, ui: &mut egui::Ui, d: &mut Dialog, confirm: &m
      let valid = pv.result.as_ref().is_ok_and(|l| !l.items.is_empty());
      let cmd_enter = ui.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, Key::Enter));
      ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -783,8 +770,8 @@
 +        ui.label(egui::RichText::new(if studio_language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("⌘/Ctrl+Enter to {verb}", &[("verb", verb.to_owned())]) } else { format!("\u{2318}/Ctrl+Enter to {verb}") }).small().color(t.text_dim));
      });
  }
-
-@@ -215,6 +216,7 @@
+ 
+@@ -276,6 +277,7 @@ fn gallery_layouts() -> &'static [(&'static str, &'static str, Option<MathList>)
  /// The gallery as menu rows: a name over a preview on a sheet-coloured card. Returns the source
  /// of the row clicked.
  pub fn gallery(ui: &mut egui::Ui) -> Option<&'static str> {
@@ -792,7 +779,7 @@
      let t = Tokens::get(ui.ctx());
      let mut picked = None;
      for (name, src, list) in gallery_layouts() {
-@@ -222,7 +224,7 @@
+@@ -283,7 +285,7 @@ pub fn gallery(ui: &mut egui::Ui) -> Option<&'static str> {
          if resp.hovered() {
              ui.painter().rect_filled(r, 4.0, t.hover);
          }
@@ -801,9 +788,11 @@
          let card = Rect::from_min_max(r.left_top() + vec2(6.0, 21.0), r.right_bottom() - vec2(6.0, 3.0));
          ui.painter().rect_filled(card, 3.0, t.grid_bg);
          if let Some(list) = list {
+diff --git a/crates/ui-egui/src/function_library.rs b/crates/ui-egui/src/function_library.rs
+index 434f4a6..d5d6baf 100644
 --- a/crates/ui-egui/src/function_library.rs
 +++ b/crates/ui-egui/src/function_library.rs
-@@ -154,7 +154,8 @@
+@@ -154,7 +154,8 @@ pub fn more_menu(app: &mut SheetApp, ui: &mut Ui) {
  /// The AutoSum menu, shared by Home › Editing and Formulas › Function Library: a function, or
  /// the Insert Function dialog.
  pub fn auto_sum_menu(app: &mut SheetApp, ui: &mut Ui) {
@@ -813,17 +802,19 @@
          let label = app.ui.language.tr(label);
          if ui.add(egui::Button::new(label).frame(false).min_size(vec2(160.0, 22.0))).clicked() {
              app.run_or_alert("formulas.autoSum", json!({"function": f}));
+diff --git a/crates/ui-egui/src/grid/menus.rs b/crates/ui-egui/src/grid/menus.rs
+index d832c2d..f3ceec3 100644
 --- a/crates/ui-egui/src/grid/menus.rs
 +++ b/crates/ui-egui/src/grid/menus.rs
-@@ -123,6 +123,7 @@
-
+@@ -120,6 +120,7 @@ pub(super) fn filter_menu(app: &mut SheetApp, ui: &mut egui::Ui, geo: &Geo, was_
+ 
  /// Draws and dispatches the cell context menu, including Show Details when offered, clipboard and insert/format actions; closes on Esc or an outside press.
  pub(super) fn context_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let Some(at) = app.grid.context_menu else { return };
      let mut close = false;
      let resp = egui::Area::new(egui::Id::unique("cell_context")).fixed_pos(at).order(egui::Order::Foreground).show(ui.ctx(), |ui| {
-@@ -162,16 +163,16 @@
+@@ -159,16 +160,16 @@ pub(super) fn context_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
              {
                  items.splice(
                      i..=i,
@@ -836,15 +827,14 @@
              {
                  items.insert(i + 1, ("-", ""));
 -                items.insert(i + 2, ("Show Details", "pivot.showDetails"));
--            }
--            let lang = crate::i18n::current(ui.ctx());
 +                items.insert(i + 2, (studio_language.tr("Show Details"), "pivot.showDetails"));
-+            }
+             }
+-            let lang = crate::i18n::current(ui.ctx());
 +            let lang = studio_language;
              for (label, id) in items {
                  if label == "-" {
                      ui.separator();
-@@ -286,6 +287,7 @@
+@@ -307,6 +308,7 @@ pub(super) fn set_fill_tag(app: &mut SheetApp, src: RangeRef, target: RangeRef)
  /// Fill Years: it undoes the drag's fill, then runs `edit.autoFill` in that mode.
  /// The button goes away as soon as anything else changes the workbook or the selection moves.
  pub(super) fn fill_options_tag(app: &mut SheetApp, ui: &mut egui::Ui, geo: &Geo, sh: &Sheet) {
@@ -852,7 +842,7 @@
      let Some(tag) = app.grid.fill_tag.clone() else { return };
      let current = app.session.active().is_some_and(|d| {
          d.uid == tag.uid
-@@ -309,7 +311,7 @@
+@@ -330,7 +332,7 @@ pub(super) fn fill_options_tag(app: &mut SheetApp, ui: &mut egui::Ui, geo: &Geo,
      if !geo.mirror_rect(geo.cells).contains_rect(button) {
          return;
      }
@@ -861,15 +851,15 @@
      let resp = ui.interact(button, egui::Id::unique("gridcraft.fill_options_tag"), Sense::click()).on_hover_text(lang.tr("Auto Fill Options"));
      resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, lang.tr("Auto Fill Options")));
      let t = Tokens::get(ui.ctx());
-@@ -354,6 +356,7 @@
-
+@@ -375,6 +377,7 @@ pub(super) fn fill_options_tag(app: &mut SheetApp, ui: &mut egui::Ui, geo: &Geo,
+ 
  /// The menu a right-drag of the fill handle opens on release, as in Excel.
  pub(super) fn fill_menu(app: &mut SheetApp, ui: &mut egui::Ui, was_open: bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let Some((src, target, at)) = app.grid.fill_menu else { return };
      let mut close = false;
      let mut items = fill_modes(app, src);
-@@ -361,7 +364,7 @@
+@@ -383,7 +386,7 @@ pub(super) fn fill_menu(app: &mut SheetApp, ui: &mut egui::Ui, was_open: bool) {
      let response = egui::Area::new(egui::Id::unique("fill_menu")).fixed_pos(at).order(egui::Order::Foreground).show(ui.ctx(), |ui| {
          egui::Frame::popup(ui.style()).show(ui, |ui| {
              ui.set_min_width(190.0);
@@ -878,7 +868,7 @@
              for (label, mode) in items {
                  if label == "-" {
                      ui.separator();
-@@ -388,6 +391,7 @@
+@@ -410,6 +413,7 @@ pub(super) fn fill_menu(app: &mut SheetApp, ui: &mut egui::Ui, was_open: bool) {
  /// The right-click menu of a chart, picture, shape, slicer or form control (Edit Text and Assign
  /// Action for a button, and Format Control, before Delete).
  pub(super) fn object_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
@@ -886,29 +876,27 @@
      let Some((at, kind, id)) = app.grid.object_menu else { return };
      let mut close = false;
      let resp = egui::Area::new(egui::Id::unique("object_context")).fixed_pos(at).order(egui::Order::Foreground).show(ui.ctx(), |ui| {
-@@ -396,15 +400,15 @@
+@@ -418,15 +422,15 @@ pub(super) fn object_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
              let mut items = vec![];
              if kind == "control" {
                  if crate::control_ui::is_button(app, id) {
 -                    items.extend([("Edit Text", "ui:editText"), ("Assign Action…", "ui:assignAction")]);
--                }
--                items.extend([("Format Control…", "ui:formatControl"), ("-", "")]);
 +                    items.extend([(studio_language.tr("Edit Text"), "ui:editText"), (studio_language.tr("Assign Action…"), "ui:assignAction")]);
-+                }
+                 }
+-                items.extend([("Format Control…", "ui:formatControl"), ("-", "")]);
 +                items.extend([(studio_language.tr("Format Control…"), "ui:formatControl"), ("-", "")]);
              }
              items.push(("Delete", "object.delete"));
              if kind == "chart" {
 -                items.extend([("-", ""), ("Select Data…", "ui:selectData"), ("Format Chart Area…", "ui:formatChart")]);
--            }
--            let lang = crate::i18n::current(ui.ctx());
 +                items.extend([("-", ""), (studio_language.tr("Select Data…"), "ui:selectData"), (studio_language.tr("Format Chart Area…"), "ui:formatChart")]);
-+            }
+             }
+-            let lang = crate::i18n::current(ui.ctx());
 +            let lang = studio_language;
              for (label, action) in items {
                  if label == "-" {
                      ui.separator();
-@@ -441,6 +445,7 @@
+@@ -463,6 +467,7 @@ pub(super) fn object_menu(app: &mut SheetApp, ui: &mut egui::Ui) {
  /// The warning button beside an active cell holding a number stored as text, as in Excel: its
  /// menu names the problem and offers Convert to Number for the selection (#1994).
  pub(super) fn error_check_tag(app: &mut SheetApp, ui: &mut egui::Ui, geo: &Geo, sh: &Sheet) {
@@ -916,7 +904,7 @@
      if app.editor.is_some() || app.dialog.is_some() || sh.show_formulas || app.grid.drag != Drag::None {
          return;
      }
-@@ -456,7 +461,7 @@
+@@ -478,7 +483,7 @@ pub(super) fn error_check_tag(app: &mut SheetApp, ui: &mut egui::Ui, geo: &Geo,
      if !geo.cells.intersects(tag) {
          return;
      }
@@ -925,15 +913,15 @@
      let resp = ui.interact(tag, egui::Id::unique("gridcraft.error_check_tag"), Sense::click()).on_hover_text(lang.tr("Number Stored as Text"));
      resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, lang.tr("Error checking options")));
      let t = Tokens::get(ui.ctx());
-@@ -484,6 +489,7 @@
-
+@@ -506,6 +511,7 @@ pub(super) fn error_check_tag(app: &mut SheetApp, ui: &mut egui::Ui, geo: &Geo,
+ 
  /// Draws row/column header context menus with insert/delete, format, size, hide/unhide and group actions, plus Insert Copied Cells when available.
  pub(super) fn header_menu(app: &mut SheetApp, ui: &mut egui::Ui, was_open: bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let Some((at, rows)) = app.grid.header_menu else { return };
      let mut close = false;
      let response = egui::Area::new(egui::Id::unique("header_menu")).fixed_pos(at).order(egui::Order::Foreground).show(ui.ctx(), |ui| {
-@@ -496,7 +502,7 @@
+@@ -518,7 +524,7 @@ pub(super) fn header_menu(app: &mut SheetApp, ui: &mut egui::Ui, was_open: bool)
                      ("Copy", "edit.copy"),
                      ("Paste", "edit.paste"),
                      ("-", ""),
@@ -942,7 +930,7 @@
                      ("Delete", "home.deleteRows"),
                      ("Clear Contents", "edit.clearContents"),
                      ("-", ""),
-@@ -513,7 +519,7 @@
+@@ -535,7 +541,7 @@ pub(super) fn header_menu(app: &mut SheetApp, ui: &mut egui::Ui, was_open: bool)
                      ("Copy", "edit.copy"),
                      ("Paste", "edit.paste"),
                      ("-", ""),
@@ -951,7 +939,7 @@
                      ("Delete", "home.deleteColumns"),
                      ("Clear Contents", "edit.clearContents"),
                      ("-", ""),
-@@ -529,7 +535,7 @@
+@@ -551,7 +557,7 @@ pub(super) fn header_menu(app: &mut SheetApp, ui: &mut egui::Ui, was_open: bool)
              if let Some(item) = insert_copied {
                  items.insert(5, item);
              }
@@ -960,18 +948,20 @@
              for (label, id) in items {
                  if label == "-" {
                      ui.separator();
+diff --git a/crates/ui-egui/src/i18n.rs b/crates/ui-egui/src/i18n.rs
+index edb1bf6..ce929e1 100644
 --- a/crates/ui-egui/src/i18n.rs
 +++ b/crates/ui-egui/src/i18n.rs
-@@ -28,6 +28,8 @@
+@@ -29,6 +29,8 @@ mod tr;
  mod uk;
  mod vi;
  mod zh;
 +mod zh_hant;
 +pub(crate) use zh_hant::format as format_traditional;
-
+ 
  #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
  #[serde(rename_all = "lowercase")]
-@@ -37,6 +39,8 @@
+@@ -38,6 +40,8 @@ pub enum Language {
      Es,
      El,
      Zh,
@@ -980,9 +970,9 @@
      Ja,
      Ko,
      Ru,
-@@ -56,11 +60,12 @@
+@@ -57,11 +61,12 @@ pub enum Language {
  }
-
+ 
  impl Language {
 -    pub const ALL: [Self; 19] = [
 +    pub const ALL: [Self; 20] = [
@@ -994,7 +984,7 @@
          Self::Ja,
          Self::Ko,
          Self::Ru,
-@@ -94,6 +99,7 @@
+@@ -95,6 +100,7 @@ impl Language {
              Self::Es => "Español",
              Self::El => "Ελληνικά",
              Self::Zh => "简体中文",
@@ -1002,7 +992,7 @@
              Self::Ja => "日本語",
              Self::Ko => "한국어",
              Self::Ru => "Русский",
-@@ -119,6 +125,7 @@
+@@ -120,6 +126,7 @@ impl Language {
              Self::Es => "es",
              Self::El => "el",
              Self::Zh => "zh",
@@ -1010,9 +1000,9 @@
              Self::Ja => "ja",
              Self::Ko => "ko",
              Self::Ru => "ru",
-@@ -148,6 +155,11 @@
+@@ -149,6 +156,11 @@ impl Language {
      }
-
+ 
      fn from_tag(tag: &str) -> Option<Self> {
 +        let normalized = tag.trim().to_ascii_lowercase().replace('_', "-");
 +        let parts: Vec<_> = normalized.split(['-', '.', '@']).collect();
@@ -1022,7 +1012,7 @@
          match tag.trim().split(['-', '_']).next()?.to_ascii_lowercase().as_str() {
              "en" => Some(Self::En),
              "es" => Some(Self::Es),
-@@ -200,6 +212,7 @@
+@@ -213,6 +225,7 @@ impl Language {
              Self::El => el::translate(text),
              Self::Ja => ja::translate(text),
              Self::Zh => zh::translate(text),
@@ -1030,7 +1020,7 @@
              Self::Ko => ko::translate(text),
              Self::Ru => ru::translate(text),
              Self::PtBr => pt::translate(text),
-@@ -517,3 +530,7 @@
+@@ -813,3 +826,7 @@ mod tests {
          assert_eq!(name_sort_key("Čeština"), "cestina");
      }
  }
@@ -1038,10 +1028,12 @@
 +#[cfg(test)]
 +#[path = "studio_zh_hant_tests.rs"]
 +mod studio_zh_hant_tests;
+diff --git a/crates/ui-egui/src/macro_editor.rs b/crates/ui-egui/src/macro_editor.rs
+index cb7acaf..ce5a202 100644
 --- a/crates/ui-egui/src/macro_editor.rs
 +++ b/crates/ui-egui/src/macro_editor.rs
-@@ -291,12 +291,16 @@
-
+@@ -291,12 +291,16 @@ pub fn command_label(id: &str) -> String {
+ 
  /// A step in one line: "Set D2 to =B2*C2", "Repeat for each row of Input.data".
  pub fn summary(st: &Step) -> String {
 +    summary_for_language(st, crate::i18n::Language::En)
@@ -1059,7 +1051,7 @@
                  _ => {
                      let label = command_label(id);
                      let args: Vec<String> =
-@@ -306,7 +310,7 @@
+@@ -306,7 +310,7 @@ pub fn summary(st: &Step) -> String {
              }
          }
          StepKind::Repeat { over, of, .. } => {
@@ -1068,7 +1060,7 @@
          }
          StepKind::If { cell, op, value, .. } => {
              let op = match op {
-@@ -316,17 +320,17 @@
+@@ -316,17 +320,17 @@ pub fn summary(st: &Step) -> String {
                  CompareOp::Ge => "≥",
                  CompareOp::Lt => "<",
                  CompareOp::Le => "≤",
@@ -1091,7 +1083,7 @@
              }
          }
      }
-@@ -357,21 +361,25 @@
+@@ -357,21 +361,25 @@ pub fn category(st: &Step) -> (Icon, Cat) {
  /// Problems the editor can see without running: an unknown command, one a macro may not run,
  /// one that needs a permission the macro doesn't list, a Repeat or If with nothing to work on.
  pub fn static_error(m: &Macro, st: &Step) -> Option<String> {
@@ -1122,7 +1114,7 @@
          _ => None,
      }
  }
-@@ -535,7 +543,7 @@
+@@ -535,7 +543,7 @@ pub fn open(app: &mut SheetApp, params: &Json) -> Option<Dialog> {
      };
      let example = draft.inputs.first().and_then(|i| i.default_ref.clone()).unwrap_or(selection);
      let start_debug = params["debug"].as_bool() == Some(true) && saved_as.is_some();
@@ -1131,7 +1123,7 @@
      let selected = (!draft.steps.is_empty()).then(|| "1".to_string());
      let doc = doc.uid;
      app.macros.editor = Some(Editor {
-@@ -576,7 +584,7 @@
+@@ -576,7 +584,7 @@ fn at_home(app: &mut SheetApp, ed: &Editor, title: &str) -> bool {
          return true;
      }
      let book = home_title(app, ed);
@@ -1139,8 +1131,8 @@
 +    app.message = Some((title.into(), if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("The macro “{}” is in “{book}”. Switch back to it to save, check or run the macro.", &[("0", format!("{}", ed.draft.name)), ("book", format!("{}", book))]) } else { format!("The macro “{}” is in “{book}”. Switch back to it to save, check or run the macro.", ed.draft.name) }));
      false
  }
-
-@@ -688,11 +696,11 @@
+ 
+@@ -688,11 +696,11 @@ pub fn ask_before_closing(app: &mut SheetApp, id: &str, params: &Json) -> Option
          Some(pending) if pending.whole == whole => {}
          Some(pending) => {
              let what = |whole: bool| if whole { "the workbook" } else { "its window" };
@@ -1154,7 +1146,7 @@
          }
          None => {
              ed.then_close = Some(PendingClose { window: home, whole, id: id.to_string(), params: params.clone() });
-@@ -740,7 +748,7 @@
+@@ -740,7 +748,7 @@ pub fn check(app: &mut SheetApp, ed: &mut Editor) {
              {
                  ed.errors.insert(step.to_string(), e.get("message").and_then(Json::as_str).unwrap_or("").to_string());
              }
@@ -1163,10 +1155,10 @@
              ed.check = Some(v);
          }
          Err(e) => {
-@@ -750,18 +758,18 @@
+@@ -750,18 +758,18 @@ pub fn check(app: &mut SheetApp, ed: &mut Editor) {
      }
  }
-
+ 
 -fn check_text(v: &Json) -> String {
 +fn check_text(v: &Json, language: crate::i18n::Language) -> String {
      if let Some(errors) = v["errors"].as_array().filter(|e| !e.is_empty()) {
@@ -1186,7 +1178,7 @@
      } else {
          text.push_str(", over no data");
      }
-@@ -780,7 +788,7 @@
+@@ -780,7 +788,7 @@ pub fn run(app: &mut SheetApp, ed: &mut Editor) {
      ed.errors.clear();
      let name = ed.draft.name.clone();
      match macro_ui::call(app, "Run Macro", "macro.run", json!({"name": name, "inputs": run_inputs(ed)})) {
@@ -1195,7 +1187,7 @@
          None => {
              if let Some((_, text)) = app.message.as_ref()
                  && let Some((path, msg)) = error_step(text)
-@@ -824,7 +832,7 @@
+@@ -824,7 +832,7 @@ pub fn debug_action(app: &mut SheetApp, ed: &mut Editor, action: &str) {
          let name = ed.draft.name.clone();
          let p = with(json!({"name": name, "inputs": run_inputs(ed), "action": "start"}), bp_params(ed));
          let Some(v) = macro_ui::call(app, "Debug Macro", "macro.debug", p) else { return };
@@ -1204,7 +1196,7 @@
          if action == "step" || v["state"] != "paused" {
              return;
          }
-@@ -837,19 +845,19 @@
+@@ -837,19 +845,19 @@ pub fn debug_action(app: &mut SheetApp, ed: &mut Editor, action: &str) {
          other => json!({"action": other}),
      };
      if let Some(v) = macro_ui::call(app, "Debug Macro", "macro.debug", with(p, bp_params(ed))) {
@@ -1212,7 +1204,7 @@
 +        apply_debug(ed, &v, app.ui.language);
      }
  }
-
+ 
  /// Stop: ends the debugged run, keeping its changes as one undo step or undoing them.
  pub fn stop(app: &mut SheetApp, ed: &mut Editor, keep: bool) {
      if let Some(v) = macro_ui::call(app, "Debug Macro", "macro.debug", json!({"action": "stop", "keep": keep})) {
@@ -1220,14 +1212,14 @@
 +        apply_debug(ed, &v, app.ui.language);
      }
  }
-
+ 
  /// Takes in a `macro.debug` result: paused (select the current step), or ended (say how).
 -pub fn apply_debug(ed: &mut Editor, v: &Json) {
 +pub fn apply_debug(ed: &mut Editor, v: &Json, language: crate::i18n::Language) {
      match v["state"].as_str() {
          Some("paused") => {
              if let Some(step) = v["current"]["step"].as_str() {
-@@ -863,7 +871,7 @@
+@@ -863,7 +871,7 @@ pub fn apply_debug(ed: &mut Editor, v: &Json) {
              ed.debug = None;
              let executed = v["executed"].as_u64().unwrap_or(0);
              ed.outcome = Some(match state {
@@ -1236,7 +1228,7 @@
                  "failed" => {
                      if let Some(step) = v["error"]["step"].as_str() {
                          let msg = v["error"]["message"].as_str().unwrap_or("").to_string();
-@@ -872,9 +880,9 @@
+@@ -872,9 +880,9 @@ pub fn apply_debug(ed: &mut Editor, v: &Json) {
                      }
                      v["message"].as_str().unwrap_or("The macro failed; nothing was changed.").to_string()
                  }
@@ -1248,7 +1240,7 @@
                      None => "Stopped; the changes were undone.".into(),
                  },
              });
-@@ -893,7 +901,7 @@
+@@ -893,7 +901,7 @@ pub fn window(app: &mut SheetApp, ctx: &egui::Context, d: &mut Dialog, open: &mu
      };
      // A prompt's button re-ran a debugger action (making room for the output, approving).
      if let Some(v) = app.macros.debug_result.take() {
@@ -1257,7 +1249,7 @@
      }
      if ed.start_check {
          ed.start_check = false;
-@@ -919,7 +927,7 @@
+@@ -919,7 +927,7 @@ pub fn window(app: &mut SheetApp, ctx: &egui::Context, d: &mut Dialog, open: &mu
      let fit = (screen.size() - vec2(16.0, 16.0)).max(vec2(240.0, 200.0));
      let mut win_open = true;
      ed.refs.drawn = false;
@@ -1266,7 +1258,7 @@
          .id(Id::unique("gridcraft.macro_editor"))
          .collapsible(false)
          .resizable(true)
-@@ -933,7 +941,7 @@
+@@ -933,7 +941,7 @@ pub fn window(app: &mut SheetApp, ctx: &egui::Context, d: &mut Dialog, open: &mu
              if !home {
                  let t = Tokens::get(ui.ctx());
                  ui.label(
@@ -1275,7 +1267,7 @@
                          .color(t.danger),
                  );
              }
-@@ -1013,7 +1021,7 @@
+@@ -1013,7 +1021,7 @@ pub fn close_now(app: &mut SheetApp) -> Result<(), String> {
          return Err("A macro is being debugged: stop it first (macro.debug {\"action\": \"stop\"}).".into());
      }
      if app.macros.editor.as_ref().is_some_and(Editor::has_unsaved_changes) {
@@ -1284,7 +1276,7 @@
      }
      if let Some(ed) = app.macros.editor.take()
          && app.session.active().is_some_and(|d| d.uid == ed.doc)
-@@ -1071,6 +1079,7 @@
+@@ -1071,6 +1079,7 @@ fn restore_home(app: &mut SheetApp, refs: &RefPick) {
  /// pick target, with a button that collapses the window to just this box and expands it again.
  /// The text is kept in `d.values[key]`.
  fn ref_edit(app: &SheetApp, ui: &mut Ui, d: &mut Dialog, refs: &mut RefPick, key: &str, width: f32) {
@@ -1292,7 +1284,7 @@
      let mut s = d.values.get(key).and_then(Json::as_str).unwrap_or("").to_string();
      let sel = selection_ref(app, refs.home.as_ref().map(|h| h.0));
      let picking = refs.pick.as_deref() == Some(key);
-@@ -1089,7 +1098,7 @@
+@@ -1089,7 +1098,7 @@ fn ref_edit(app: &SheetApp, ui: &mut Ui, d: &mut Dialog, refs: &mut RefPick, key
          }
          let collapsed = refs.collapsed.as_deref() == Some(key);
          let t = Tokens::get(ui.ctx());
@@ -1301,7 +1293,7 @@
          if crate::widgets::icon_button(ui, icon, t.text_dim, tip, vec2(22.0, 20.0)).clicked() {
              refs.collapsed = if collapsed { None } else { Some(key.to_string()) };
              if !collapsed {
-@@ -1106,17 +1115,17 @@
+@@ -1106,17 +1115,17 @@ fn prompts(app: &mut SheetApp, ctx: &egui::Context, ed: &mut Editor, open: &mut
          let mut answer: Option<Option<bool>> = None;
          egui::Modal::new(Id::unique("gridcraft.macro_editor.stop")).show(ctx, |ui| {
              ui.set_width(360.0);
@@ -1311,8 +1303,8 @@
 +            ui.label(app.ui.language.tr("Keep the changes the macro has made so far? They are one undo step either way."));
              ui.add_space(8.0);
              ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
--                if ui.button("Cancel").clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-+                if ui.button(app.ui.language.tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+-                if ui.button("Cancel").clicked() || crate::framework::escape_pressed(ui.ctx()) {
++                if ui.button(app.ui.language.tr("Cancel")).clicked() || crate::framework::escape_pressed(ui.ctx()) {
                      answer = Some(None);
                  }
 -                if ui.button("Undo Changes").clicked() {
@@ -1324,7 +1316,7 @@
                      answer = Some(Some(true));
                  }
              });
-@@ -1144,16 +1153,16 @@
+@@ -1144,16 +1153,16 @@ fn prompts(app: &mut SheetApp, ctx: &egui::Context, ed: &mut Editor, open: &mut
          let mut answer: Option<Option<bool>> = None;
          egui::Modal::new(Id::unique("gridcraft.macro_editor.close")).show(ctx, |ui| {
              ui.set_width(360.0);
@@ -1332,8 +1324,8 @@
 +            ui.label(egui::RichText::new(if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Save changes to macro “{}”?", &[("0", format!("{}", ed.draft.name))]) } else { format!("Save changes to macro “{}”?", ed.draft.name) }).strong());
              ui.add_space(8.0);
              ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
--                if ui.button("Cancel").clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-+                if ui.button(app.ui.language.tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+-                if ui.button("Cancel").clicked() || crate::framework::escape_pressed(ui.ctx()) {
++                if ui.button(app.ui.language.tr("Cancel")).clicked() || crate::framework::escape_pressed(ui.ctx()) {
                      answer = Some(None);
                  }
 -                if ui.button("Don't Save").clicked() {
@@ -1345,9 +1337,9 @@
                      answer = Some(Some(true));
                  }
              });
-@@ -1185,14 +1194,15 @@
+@@ -1185,14 +1194,15 @@ fn prompts(app: &mut SheetApp, ctx: &egui::Context, ed: &mut Editor, open: &mut
  }
-
+ 
  fn body(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
@@ -1363,7 +1355,7 @@
          let desc = ui
              .add_enabled(
                  !debugging,
-@@ -1202,7 +1212,7 @@
+@@ -1202,7 +1212,7 @@ fn body(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
          if name.changed() || desc.changed() {
              ed.dirty = true;
          }
@@ -1372,9 +1364,9 @@
              save(app, ed);
          }
      });
-@@ -1232,50 +1242,51 @@
+@@ -1232,50 +1242,51 @@ fn body(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
  }
-
+ 
  fn toolbar(app: &mut SheetApp, ui: &mut Ui, ed: &mut Editor, debugging: bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
@@ -1433,7 +1425,7 @@
              ed.ask_stop = true;
          }
      });
-@@ -1289,6 +1300,7 @@
+@@ -1289,6 +1300,7 @@ fn sep(ui: &mut Ui, t: &Tokens) {
  /// Where the run is (while debugging) or what the last check, run or debug session said, with
  /// the overlay legend.
  fn status_line(app: &SheetApp, ui: &mut Ui, ed: &Editor, t: &Tokens) {
@@ -1441,7 +1433,7 @@
      if let Some(st) = &ed.debug {
          let cur = &st["current"];
          let step = cur["step"].as_str().unwrap_or("");
-@@ -1297,18 +1309,18 @@
+@@ -1297,18 +1309,18 @@ fn status_line(app: &SheetApp, ui: &mut Ui, ed: &Editor, t: &Tokens) {
              Some(k) => k.to_string(),
              None => String::new(),
          };
@@ -1464,7 +1456,7 @@
                  ui.add(egui::Label::new(egui::RichText::new(p).monospace().color(t.text)).truncate());
              });
          } else if let Some(e) = cur["paramsError"].as_str() {
-@@ -1316,7 +1328,7 @@
+@@ -1316,7 +1328,7 @@ fn status_line(app: &SheetApp, ui: &mut Ui, ed: &Editor, t: &Tokens) {
          }
          let changed: Vec<&str> = st["changed"].as_array().into_iter().flatten().filter_map(Json::as_str).take(6).collect();
          ui.label(
@@ -1473,7 +1465,7 @@
                  .color(t.text_dim),
          );
      } else if let Some(text) = &ed.outcome {
-@@ -1324,17 +1336,17 @@
+@@ -1324,17 +1336,17 @@ fn status_line(app: &SheetApp, ui: &mut Ui, ed: &Editor, t: &Tokens) {
          ui.add(egui::Label::new(egui::RichText::new(text).color(if bad { t.danger } else { t.text })).wrap());
      } else {
          ui.label(
@@ -1496,9 +1488,9 @@
              ] {
                  let (r, _) = ui.allocate_exact_size(vec2(12.0, 12.0), Sense::hover());
                  ui.painter().rect_filled(r, 2.0, c);
-@@ -1356,12 +1368,13 @@
+@@ -1356,12 +1368,13 @@ struct StepDrag {
  }
-
+ 
  fn step_list(app: &mut SheetApp, ui: &mut Ui, ed: &mut Editor, debugging: bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
@@ -1511,7 +1503,7 @@
          return;
      }
      let current = ed.debug.as_ref().and_then(|s| s["current"]["step"].as_str().map(str::to_string));
-@@ -1390,8 +1403,8 @@
+@@ -1390,8 +1403,8 @@ fn step_list(app: &mut SheetApp, ui: &mut Ui, ed: &mut Editor, debugging: bool)
              }
              let indent = row.depth as f32 * 16.0;
              if let Some(label) = row.branch {
@@ -1522,7 +1514,7 @@
                  continue;
              }
              let Some(st) = step_at(&ed.draft.steps, &row.key) else { continue };
-@@ -1407,8 +1420,8 @@
+@@ -1407,8 +1420,8 @@ fn step_list(app: &mut SheetApp, ui: &mut Ui, ed: &mut Editor, debugging: bool)
                  let c = pos2(gutter.right() + 1.0, gutter.center().y);
                  p.add(egui::Shape::convex_polygon(vec![c + vec2(-6.0, -5.0), c + vec2(1.0, 0.0), c + vec2(-6.0, 5.0)], t.accent, Stroke::NONE));
              }
@@ -1533,7 +1525,7 @@
                  && let Some(s) = step_mut(&mut ed.draft.steps, &row.key)
              {
                  s.breakpoint = !s.breakpoint;
-@@ -1417,14 +1430,14 @@
+@@ -1417,14 +1430,14 @@ fn step_list(app: &mut SheetApp, ui: &mut Ui, ed: &mut Editor, debugging: bool)
              p.text(pos2(rect.left() + 48.0, rect.center().y), egui::Align2::RIGHT_CENTER, &row.key, theme::ui_font(11.5), t.text_dim);
              let (icon, cat) = category(&st);
              icons::paint(p, Rect::from_center_size(pos2(rect.left() + 62.0 + indent, rect.center().y), vec2(16.0, 16.0)), icon, t.cat(cat));
@@ -1551,7 +1543,7 @@
              if let Some(err) = error {
                  let c = pos2(rect.right() - 36.0, rect.center().y);
                  p.circle_filled(c, 7.0, t.danger);
-@@ -1435,7 +1448,7 @@
+@@ -1435,7 +1448,7 @@ fn step_list(app: &mut SheetApp, ui: &mut Ui, ed: &mut Editor, debugging: bool)
              let mut on = st.enabled;
              let cb =
                  ui.put(Rect::from_center_size(pos2(rect.right() - 12.0, rect.center().y), vec2(18.0, 18.0)), egui::Checkbox::without_text(&mut on));
@@ -1560,9 +1552,9 @@
                  && let Some(s) = step_mut(&mut ed.draft.steps, &row.key)
              {
                  s.enabled = on;
-@@ -1578,11 +1591,12 @@
+@@ -1578,11 +1591,12 @@ pub fn new_step(item: &str) -> Step {
  }
-
+ 
  fn picker(ui: &mut Ui, ed: &mut Editor) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let Some(pk) = ed.picker.as_mut() else { return };
@@ -1575,7 +1567,7 @@
              pk.search = "\u{1}".into();
          }
      });
-@@ -1592,7 +1606,7 @@
+@@ -1592,7 +1606,7 @@ fn picker(ui: &mut Ui, ed: &mut Editor) {
      }
      let r = ui.add(
          egui::TextEdit::singleline(&mut pk.search)
@@ -1584,7 +1576,7 @@
              .desired_width(f32::INFINITY)
              .id_salt("me_pick"),
      );
-@@ -1614,14 +1628,14 @@
+@@ -1614,14 +1628,14 @@ fn picker(ui: &mut Ui, ed: &mut Editor) {
      let mut chosen = ui.input(|i| i.key_pressed(egui::Key::Enter)).then_some(pk.index);
      egui::ScrollArea::vertical().id_salt("me_pick_list").auto_shrink([false, false]).show(ui, |ui| {
          for (i, (id, label, menu)) in items.iter().enumerate() {
@@ -1602,9 +1594,9 @@
          }
      });
      let Some(item) = chosen.and_then(|i| items.get(i)).map(|x| x.0.clone()) else { return };
-@@ -1642,8 +1656,9 @@
+@@ -1642,8 +1656,9 @@ fn picker(ui: &mut Ui, ed: &mut Editor) {
  // ---------------------------------------------------------------- the inspector
-
+ 
  fn inspector(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor, debugging: bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      ui.horizontal_wrapped(|ui| {
@@ -1613,15 +1605,15 @@
              if ui.selectable_label(ed.tab == tab, label).clicked() {
                  ed.tab = tab;
              }
-@@ -1717,6 +1732,7 @@
-
+@@ -1717,6 +1732,7 @@ fn set_ref(ed: &mut Editor, path: &str, field: &str, v: &str) -> bool {
+ 
  /// A reference box: RefEdit (type, or select on the grid), Relative/Absolute, and suggestions.
  fn ref_field(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor, (path, field): (&str, &str), value: &str, in_repeat: bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let key = ref_key(path, field);
      if ed.refs.pick.as_deref() != Some(key.as_str()) || d.values.get(&key).is_none() {
          d.values.insert(key.clone(), json!(value));
-@@ -1732,7 +1748,7 @@
+@@ -1732,7 +1748,7 @@ fn ref_field(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor, (
          let env = Env { wb: &wb, active_sheet: wb.active_sheet(), inputs: &inputs, output: None, item: None };
          let relative = !current.trim().is_empty() && resolve::is_token(&current, &env);
          if path != "@example" {
@@ -1630,7 +1622,7 @@
              {
                  let place = resolve::resolve_ref(&current, &env).ok();
                  if let (Some(p), Some((name, input, _))) = (place, inputs.first())
-@@ -1744,7 +1760,7 @@
+@@ -1744,7 +1760,7 @@ fn ref_field(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor, (
                      ed.dirty = true;
                  }
              }
@@ -1639,7 +1631,7 @@
                  && relative
                  && let Ok(p) = resolve::resolve_ref(&current, &env)
              {
-@@ -1753,7 +1769,7 @@
+@@ -1753,7 +1769,7 @@ fn ref_field(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor, (
                  d.values.insert(key.clone(), json!(a));
                  ed.dirty = true;
              }
@@ -1648,7 +1640,7 @@
              egui::Popup::menu(&menu).show(|ui| {
                  ui.set_max_height(300.0);
                  egui::ScrollArea::vertical().show(ui, |ui| {
-@@ -1779,7 +1795,7 @@
+@@ -1779,7 +1795,7 @@ fn ref_field(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor, (
          if !current.trim().is_empty() && resolve::is_token(&current, &env) && !current.starts_with("Row") && !current.starts_with("Output") {
              let t = Tokens::get(ui.ctx());
              match resolve::resolve_ref(&current, &env) {
@@ -1657,9 +1649,9 @@
                  Err(e) => ui.label(egui::RichText::new(e.message()).small().color(t.danger)),
              };
          }
-@@ -1787,17 +1803,18 @@
+@@ -1787,17 +1803,18 @@ fn ref_field(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor, (
  }
-
+ 
  fn step_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
@@ -1679,7 +1671,7 @@
              .color(t.text_dim),
          );
          return;
-@@ -1809,14 +1826,14 @@
+@@ -1809,14 +1826,14 @@ fn step_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
          icons::paint(ui.painter(), r, icon, t.cat(cat));
          let title = match &st.kind {
              StepKind::Command { id, .. } => command_label(id),
@@ -1698,7 +1690,7 @@
                  ed.picker = Some(Picker { replace: Some(path.clone()), ..Default::default() });
              }
          }
-@@ -1824,8 +1841,8 @@
+@@ -1824,8 +1841,8 @@ fn step_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
      let mut enabled = st.enabled;
      let mut bp = st.breakpoint;
      ui.horizontal(|ui| {
@@ -1709,7 +1701,7 @@
          if (a || b)
              && let Some(s) = step_mut(&mut ed.draft.steps, &path)
          {
-@@ -1834,14 +1851,14 @@
+@@ -1834,14 +1851,14 @@ fn step_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
              ed.dirty = true;
          }
      });
@@ -1726,7 +1718,7 @@
              let mut of2 = of;
              ui.horizontal(|ui| {
                  ui.radio_value(&mut of2, RepeatOf::Rows, "row");
-@@ -1851,7 +1868,7 @@
+@@ -1851,7 +1868,7 @@ fn step_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
              ref_field(app, ui, d, ed, (&path, "over"), &over, in_repeat);
              let mut max2 = max;
              ui.horizontal(|ui| {
@@ -1735,7 +1727,7 @@
                  ui.add(egui::DragValue::new(&mut max2).range(1..=100_000));
                  ui.label("times");
              });
-@@ -1862,21 +1879,21 @@
+@@ -1862,21 +1879,21 @@ fn step_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
                  *max = max2;
                  ed.dirty = true;
              }
@@ -1766,7 +1758,7 @@
                  (CompareOp::Contains, "contains"),
              ];
              let label = ops.iter().find(|(o, _)| *o == op).map_or("", |x| x.1);
-@@ -1907,9 +1924,9 @@
+@@ -1907,9 +1924,9 @@ fn step_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
          }
          StepKind::Stop { message, rollback } => {
              let (mut m, mut rb) = (message.clone(), rollback);
@@ -1778,7 +1770,7 @@
              if (a || b)
                  && let Some(StepKind::Stop { message, rollback }) = step_mut(&mut ed.draft.steps, &path).map(|s| &mut s.kind)
              {
-@@ -1920,7 +1937,7 @@
+@@ -1920,7 +1937,7 @@ fn step_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
          }
      }
      ui.add_space(6.0);
@@ -1787,15 +1779,15 @@
      let mut note = st.note.clone();
      if ui.add(egui::TextEdit::multiline(&mut note).desired_rows(2).desired_width(f32::INFINITY).id_salt(("me_note", &path))).changed()
          && let Some(s) = step_mut(&mut ed.draft.steps, &path)
-@@ -1947,6 +1964,7 @@
-
+@@ -1947,6 +1964,7 @@ fn scalar(text: &str) -> Json {
+ 
  #[allow(clippy::too_many_arguments)]
  fn command_fields(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor, path: &str, id: &str, params: &Json, in_repeat: bool) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
      let fields: Vec<(String, Json)> = params.as_object().map(|o| o.iter().map(|(k, v)| (k.clone(), v.clone())).collect()).unwrap_or_default();
      let mut remove: Option<String> = None;
-@@ -1995,7 +2013,7 @@
+@@ -1995,7 +2013,7 @@ fn command_fields(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Edit
                      }
                  }
              }
@@ -1804,7 +1796,7 @@
                  remove = Some(k.clone());
              }
              ui.end_row();
-@@ -2020,7 +2038,7 @@
+@@ -2020,7 +2038,7 @@ fn command_fields(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Edit
          ui.add(egui::TextEdit::singleline(&mut ed.new_param.0).hint_text("parameter").desired_width(90.0).id_salt("me_np_k"));
          ui.add(egui::TextEdit::singleline(&mut ed.new_param.1).hint_text("value").desired_width(140.0).id_salt("me_np_v"));
          let key = ed.new_param.0.trim().to_string();
@@ -1813,9 +1805,9 @@
              let raw = ed.new_param.1.clone();
              let v = serde_json::from_str::<Json>(&raw).unwrap_or(Json::String(raw));
              if let Some(StepKind::Command { params, .. }) = step_mut(&mut ed.draft.steps, path).map(|s| &mut s.kind)
-@@ -2041,21 +2059,22 @@
+@@ -2041,21 +2059,22 @@ fn command_fields(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Edit
  }
-
+ 
  fn inputs_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
@@ -1839,7 +1831,7 @@
              ed.draft.inputs.remove(ed.input);
              ed.input = ed.input.saturating_sub(1);
              ed.dirty = true;
-@@ -2063,60 +2082,60 @@
+@@ -2063,60 +2082,60 @@ fn inputs_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor)
      });
      let k = ed.input;
      let Some(mut i) = ed.draft.inputs.get(k).cloned() else {
@@ -1914,7 +1906,7 @@
                  ui.label(label);
                  let mut ty = i.col_types.get(c).copied().unwrap_or(ColType::Any);
                  let before_ty = ty;
-@@ -2146,15 +2165,15 @@
+@@ -2146,15 +2165,15 @@ fn inputs_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor)
      }
      if k == 0 {
          ui.separator();
@@ -1933,9 +1925,9 @@
                  && let Some(first) = ed.draft.inputs.first_mut()
              {
                  first.default_ref = fixed.then(|| ed.example.clone());
-@@ -2267,24 +2286,25 @@
+@@ -2267,24 +2286,25 @@ pub fn infer_input(sh: &gridcraft_engine::model::Sheet, r: RangeRef) -> (bool, V
  }
-
+ 
  fn output_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
@@ -1967,7 +1959,7 @@
      ] {
          ui.radio_value(&mut rule, r, label);
      }
-@@ -2292,10 +2312,10 @@
+@@ -2292,10 +2312,10 @@ fn output_tab(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, ed: &mut Editor)
          ed.draft.output.on_conflict = rule;
          ed.dirty = true;
      }
@@ -1979,37 +1971,28 @@
 +        ui.label(if studio_language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("May use files through: {}", &[("0", format!("{}", ed.draft.permissions.join(", ")))]) } else { format!("May use files through: {}", ed.draft.permissions.join(", ")) });
      }
  }
-
+ 
+diff --git a/crates/ui-egui/src/macro_ui.rs b/crates/ui-egui/src/macro_ui.rs
+index 7dc4248..8906c70 100644
 --- a/crates/ui-egui/src/macro_ui.rs
 +++ b/crates/ui-egui/src/macro_ui.rs
-@@ -89,21 +89,21 @@
-             Some(name) => {
-                 let steps = v["steps"].as_u64().unwrap_or(0);
-                 app.macros.note_recent(name);
--                let mut text = format!("Saved macro “{name}” ({steps} step{})", if steps == 1 { "" } else { "s" });
-+                let mut text = if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Saved macro “{name}” ({steps} step{})", &[("name", format!("{}", name)), ("steps", format!("{}", steps)), ("0", format!("{}", if steps == 1 { "" } else { "s" }))]) } else { format!("Saved macro “{name}” ({steps} step{})", if steps == 1 { "" } else { "s" }) };
-                 if let Some(k) = v["shortcutDropped"].as_str() {
--                    text.push_str(&format!(" without {k}: another macro took it while recording"));
-+                    text.push_str(&if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional(" without {k}: another macro took it while recording", &[("k", format!("{}", k))]) } else { format!(" without {k}: another macro took it while recording") });
-                 }
-                 app.toast = Some((text, crate::now_ms()));
+@@ -100,13 +100,13 @@ pub fn stop_recording(app: &mut SheetApp) {
              }
--            None => app.toast = Some(("Recording stopped".into(), crate::now_ms())),
-+            None => app.toast = Some((app.ui.language.tr("Recording stopped").into(), crate::now_ms())),
+             None => app.toast = Some((app.ui.language.tr("Recording stopped").into(), crate::now_ms())),
          },
 -        Err(e) => app.message = Some(("Record Macro".into(), crate::clean_error(&e))),
 +        Err(e) => app.message = Some((app.ui.language.tr("Record Macro").into(), crate::clean_error(&e))),
      }
  }
-
+ 
  /// Runs macro `name` on the selection; its questions (approve, make room) become a prompt.
  pub fn run_macro(app: &mut SheetApp, name: &str) {
 -    call(app, "Run Macro", "macro.run", json!({"name": name}));
 +    call(app, app.ui.language.tr("Run Macro"), "macro.run", json!({"name": name}));
  }
-
+ 
  /// Runs a macro command. Errors are shown; a question (approve it, overwrite or move the data in
-@@ -134,17 +134,17 @@
+@@ -137,17 +137,17 @@ fn question_text(e: &str, prefix: &str) -> Option<String> {
  /// on data; OK (`overwrite: true`) for anything else. False when `e` is not a question.
  pub fn ask(app: &mut SheetApp, title: &str, id: &str, params: &Json, e: &str) -> bool {
      let (text, choices) = if let Some(q) = question_text(e, "approve: ") {
@@ -2032,27 +2015,16 @@
                  ],
              )
          } else {
-@@ -175,8 +175,8 @@
-     app.macros.note_recent(&name);
-     let ran = v["ran"].as_u64().unwrap_or(0);
-     let text = match v["stopped"].as_str() {
--        Some(msg) => format!("Macro “{name}” stopped: {msg}"),
--        None => format!("Ran macro “{name}” ({ran} step{})", if ran == 1 { "" } else { "s" }),
-+        Some(msg) => if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Macro “{name}” stopped: {msg}", &[("name", format!("{}", name)), ("msg", format!("{}", msg))]) } else { format!("Macro “{name}” stopped: {msg}") },
-+        None => if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Ran macro “{name}” ({ran} step{})", &[("name", format!("{}", name)), ("ran", format!("{}", ran)), ("0", format!("{}", if ran == 1 { "" } else { "s" }))]) } else { format!("Ran macro “{name}” ({ran} step{})", if ran == 1 { "" } else { "s" }) },
-     };
-     app.toast = Some((text, crate::now_ms()));
- }
-@@ -209,7 +209,7 @@
+@@ -216,7 +216,7 @@ pub fn question_box(app: &mut SheetApp, ctx: &egui::Context) {
          ui.add(egui::Label::new(&q.text).wrap());
          ui.add_space(8.0);
          ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
--            if ui.button("Cancel").clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-+            if ui.button(app.ui.language.tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+-            if ui.button("Cancel").clicked() || crate::framework::escape_pressed(ui.ctx()) {
++            if ui.button(app.ui.language.tr("Cancel")).clicked() || crate::framework::escape_pressed(ui.ctx()) {
                  answer = Some(None);
              }
              // Right to left: list the choices reversed, so the first one ends up next to Cancel
-@@ -229,7 +229,7 @@
+@@ -236,7 +236,7 @@ pub fn question_box(app: &mut SheetApp, ctx: &egui::Context) {
              app.macros.question = None;
              let book = app.session.documents().iter().find(|d| d.uid == q.doc).map(|d| d.display_title()).unwrap_or_default();
              app.message =
@@ -2061,7 +2033,7 @@
          }
          Some(Some(extra)) => {
              app.macros.question = None;
-@@ -248,16 +248,17 @@
+@@ -255,16 +255,17 @@ pub fn question_box(app: &mut SheetApp, ctx: &egui::Context) {
  /// The status bar while a macro is debugged ("Debugging “Name”", with Show when the editor is
  /// closed) and while recording (a red dot, "Recording · 7 steps" and Stop).
  pub fn status(app: &mut SheetApp, ui: &mut Ui) {
@@ -2081,7 +2053,7 @@
                  app.open_dialog("macroEditor", json!({"macro": name}));
              }
          }
-@@ -269,7 +270,7 @@
+@@ -276,7 +277,7 @@ pub fn status(app: &mut SheetApp, ui: &mut Ui) {
      let text = format!("{} · {n} step{}", app.ui.language.tr("Recording"), if n == 1 { "" } else { "s" });
      ui.label(egui::RichText::new(text).font(theme::ui_font(12.5)).color(t.text));
      let stop = ui.add(egui::Button::new(egui::RichText::new(app.ui.language.tr("Stop")).font(theme::ui_font(12.0))).min_size(vec2(40.0, 18.0)));
@@ -2090,7 +2062,7 @@
          stop_recording(app);
      }
  }
-@@ -371,6 +372,7 @@
+@@ -378,6 +379,7 @@ pub fn open_dialog(app: &mut SheetApp, params: &Json) -> Dialog {
  /// The Macros dialog's body: the name box and the list on the left, the buttons on the right, the
  /// description under them; Options… switches to the shortcut and description of one macro.
  pub fn macros_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut bool) {
@@ -2098,7 +2070,7 @@
      // Its rows and the Options pane are the workbook's it opened on: another workbook becoming
      // active (an agent) closes it rather than run, delete or change a macro of the same name there.
      let active = app.session.active().map(|doc| doc.uid);
-@@ -396,8 +398,8 @@
+@@ -403,8 +405,8 @@ pub fn macros_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
          .is_some_and(|items| items.iter().any(|it| it.get("trusted").and_then(Json::as_bool) == Some(false)));
      if untrusted {
          ui.horizontal(|ui| {
@@ -2109,7 +2081,7 @@
                  let _ = app.run("automate.trustScripts", json!({"trusted": true}));
                  d.result = app.session.run("view.macros", json!({})).ok();
              }
-@@ -411,7 +413,7 @@
+@@ -418,7 +420,7 @@ pub fn macros_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
      ui.horizontal_top(|ui| {
          ui.vertical(|ui| {
              ui.set_width(330.0);
@@ -2118,7 +2090,7 @@
              if ui.add(egui::TextEdit::singleline(&mut name).desired_width(330.0).id_salt("macro_name")).labelled_by(label.id).changed() {
                  kind = Kind::Macro;
              }
-@@ -419,7 +421,7 @@
+@@ -426,7 +428,7 @@ pub fn macros_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
                  ui.set_min_size(vec2(326.0, 200.0));
                  egui::ScrollArea::vertical().max_height(200.0).show(ui, |ui| {
                      if list.is_empty() {
@@ -2127,7 +2099,7 @@
                      }
                      for e in &list {
                          let label = match (e.kind, &e.shortcut) {
-@@ -447,46 +449,46 @@
+@@ -454,46 +456,46 @@ pub fn macros_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
              let target = name.trim().to_string();
              let found = list.iter().find(|e| e.kind == kind && e.name.eq_ignore_ascii_case(&target)).cloned();
              let is_macro = found.as_ref().is_some_and(|e| e.kind == Kind::Macro);
@@ -2184,7 +2156,7 @@
                  && let Some(e) = &found
              {
                  let key = e.shortcut.as_deref().and_then(parse_shortcut).map(String::from).unwrap_or_default();
-@@ -495,19 +497,19 @@
+@@ -502,19 +504,19 @@ pub fn macros_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut
                  d.values.insert("description".into(), json!(e.description));
              }
              ui.add_space(12.0);
@@ -2207,7 +2179,7 @@
          );
      }
      d.values.insert("name".into(), json!(name));
-@@ -519,23 +521,24 @@
+@@ -526,23 +528,24 @@ fn run_entry(app: &mut SheetApp, e: &Entry) {
      match e.kind {
          Kind::Macro => run_macro(app, &e.name),
          Kind::Script => {
@@ -2216,7 +2188,7 @@
          }
      }
  }
-
+ 
  /// Macro Options: the shortcut letter and the description of the selected macro.
  fn options(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog) {
 +    let studio_language = crate::i18n::current(ui.ctx());
@@ -2236,7 +2208,7 @@
          (false, Some(c), Some(doc)) => shortcut_conflict(&doc.wb, &name, c),
          (false, Some(_), None) => None,
      };
-@@ -543,16 +546,16 @@
+@@ -550,16 +553,16 @@ fn options(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog) {
          ui.label(egui::RichText::new(c).color(Tokens::get(ui.ctx()).danger));
      }
      ui.add_space(4.0);
@@ -2256,7 +2228,7 @@
              done = save_options(app, &name, letter, &desc);
          }
      });
-@@ -578,7 +581,7 @@
+@@ -585,7 +588,7 @@ pub fn save_options(app: &mut SheetApp, name: &str, letter: Option<char>, descri
          Ok(m) if m.is_object() => m,
          Ok(_) => return false,
          Err(e) => {
@@ -2265,7 +2237,7 @@
              return false;
          }
      };
-@@ -593,7 +596,7 @@
+@@ -600,7 +603,7 @@ pub fn save_options(app: &mut SheetApp, name: &str, letter: Option<char>, descri
      match app.run("macro.save", json!({"macro": m, "replace": true})) {
          Ok(_) => true,
          Err(e) => {
@@ -2274,16 +2246,16 @@
              false
          }
      }
-@@ -610,7 +613,7 @@
+@@ -617,7 +620,7 @@ pub fn open_record(app: &mut SheetApp, params: &Json) -> Option<Dialog> {
      }
      let suggested = app.session.active().map(|d| gridcraft_engine::macros::next_name(&d.wb)).unwrap_or_else(|| "Macro1".into());
      let name = params["name"].as_str().map(str::to_string).filter(|n| !n.trim().is_empty()).unwrap_or(suggested);
 -    Some(Dialog::custom("recordMacro", "Record Macro", json!({"name": name, "shortcut": "", "description": ""})))
 +    Some(Dialog::custom("recordMacro", app.ui.language.tr("Record Macro"), json!({"name": name, "shortcut": "", "description": ""})))
  }
-
+ 
  /// What is wrong with the Record Macro dialog's name or shortcut, if anything.
-@@ -623,7 +626,7 @@
+@@ -630,7 +633,7 @@ pub fn record_problem(app: &SheetApp, name: &str, key: &str) -> Option<String> {
          return None;
      }
      match parse_shortcut(key) {
@@ -2292,7 +2264,7 @@
          Some(c) => shortcut_conflict(&doc.wb, name, c),
      }
  }
-@@ -631,36 +634,37 @@
+@@ -638,36 +641,37 @@ pub fn record_problem(app: &SheetApp, name: &str, key: &str) -> Option<String> {
  /// The Record Macro dialog's body. OK starts recording; it stays off while the name or the
  /// shortcut is not usable, and the reason shows under the fields.
  pub fn record_dialog(app: &mut SheetApp, ui: &mut Ui, d: &mut Dialog, open: &mut bool) {
@@ -2337,17 +2309,19 @@
              }
          }
      });
+diff --git a/crates/ui-egui/src/panes.rs b/crates/ui-egui/src/panes.rs
+index 1e9544d..9d3f665 100644
 --- a/crates/ui-egui/src/panes.rs
 +++ b/crates/ui-egui/src/panes.rs
-@@ -169,6 +169,7 @@
-
+@@ -169,6 +169,7 @@ fn selection(app: &mut SheetApp, ui: &mut Ui) {
+ 
  /// Draws the chart format pane: title, type, legend, elements/axis titles, series colors, palettes/layouts and size.
  fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let Some(id) = app.selected_chart() else {
          ui.label(egui::RichText::new("Select a chart to format it.").italics());
          return;
-@@ -178,7 +179,7 @@
+@@ -178,7 +179,7 @@ fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
          return;
      };
      let theme = app.session.active().map(|d| d.wb.theme.clone()).unwrap_or_default();
@@ -2356,8 +2330,8 @@
      ui.collapsing("Chart Title", |ui| {
          let field = egui::Id::unique(("gridcraft.chart_title", id));
          if let Some(title) = crate::widgets::committed_text(ui, field, chart.title.as_deref().unwrap_or(""), None) {
-@@ -198,7 +199,7 @@
-                 ("Stacked Line", "line", "stacked"),
+@@ -200,7 +201,7 @@ fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
+                 ("100% Stacked Line with Markers", "line", "stacked100Markers"),
                  ("Area", "area", ""),
                  ("Stacked Area", "area", "stacked"),
 -                ("100% Stacked Area", "area", "stacked100"),
@@ -2365,7 +2339,7 @@
                  ("Pie", "pie", ""),
                  ("Doughnut", "doughnut", ""),
                  ("Scatter", "scatter", ""),
-@@ -259,20 +260,20 @@
+@@ -261,20 +262,20 @@ fn format_chart(app: &mut SheetApp, ui: &mut Ui) {
              }
          });
      });
@@ -2392,17 +2366,43 @@
                  ("Outline", "dataTableOutline", table.outline),
              ] {
                  if ui.checkbox(&mut value, label).changed() {
+diff --git a/crates/ui-egui/src/ribbon.rs b/crates/ui-egui/src/ribbon.rs
+index d42f912..0ef26bb 100644
+--- a/crates/ui-egui/src/ribbon.rs
++++ b/crates/ui-egui/src/ribbon.rs
+@@ -206,6 +206,7 @@ impl RibbonOverflow {
+ /// When the tab's groups are wider than the card, arrows at its edges scroll them (horizontal wheel or
+ /// trackpad input over the card still does too).
+ fn scroll_arrows(ui: &mut Ui, t: &Tokens, tab: &str, scroll: egui::scroll_area::ScrollAreaOutput<()>) {
++    let studio_language = crate::i18n::current(ui.ctx());
+     let inner = scroll.inner_rect;
+     let max = (scroll.content_size.x - inner.width()).max(0.0);
+     let overflow = RibbonOverflow {
+@@ -234,9 +235,9 @@ fn scroll_arrows(ui: &mut Ui, t: &Tokens, tab: &str, scroll: egui::scroll_area::
+         ui.painter().rect_filled(r, 4.0, if resp.hovered() { t.hover } else { t.ribbon });
+         ui.painter().rect_stroke(r, 4.0, Stroke::new(1.0, t.ribbon_border), StrokeKind::Inside);
+         icons::paint(ui.painter(), Rect::from_center_size(r.center(), vec2(14.0, 14.0)), if left { Icon::Left } else { Icon::Right }, t.text);
+-        let name = if left { "Scroll ribbon left" } else { "Scroll ribbon right" };
++        let name = if left { studio_language.tr("Scroll ribbon left") } else { studio_language.tr("Scroll ribbon right") };
+         resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name));
+-        if resp.on_hover_text(crate::i18n::current(ui.ctx()).tr(name)).clicked() {
++        if resp.on_hover_text(studio_language.tr(name)).clicked() {
+             target = Some(if left { overflow.offset - step } else { overflow.offset + step });
+         }
+     }
+diff --git a/crates/ui-egui/src/ribbon/automate.rs b/crates/ui-egui/src/ribbon/automate.rs
+index f254665..35d1ac6 100644
 --- a/crates/ui-egui/src/ribbon/automate.rs
 +++ b/crates/ui-egui/src/ribbon/automate.rs
-@@ -5,6 +5,7 @@
+@@ -5,6 +5,7 @@ use crate::widgets::{big_split_button, small_button, small_toggle_button};
  use egui::vec2;
-
+ 
  pub(super) fn automate(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      // Macros: the Macros dialog; Record Macro (Stop Recording while recording), Use Relative
      // References; Run Macro, whose main part runs the last macro and whose menu lists them all.
      if big_button(ui, Icon::Script, "Macros", "Macros and scripts in this workbook (Alt+F8)", false).clicked() {
-@@ -13,25 +14,25 @@
+@@ -13,25 +14,25 @@ pub(super) fn automate(app: &mut SheetApp, ui: &mut Ui) {
      let recording = app.session.is_recording();
      ui.vertical(|ui| {
          let (label, tip) =
@@ -2433,7 +2433,7 @@
      control_keytip(app, ui, &arrow, "macro.run");
      if main.clicked() {
          // The last macro run, or the only one; otherwise choose in the Macros dialog.
-@@ -55,7 +56,7 @@
+@@ -55,7 +56,7 @@ pub(super) fn automate(app: &mut SheetApp, ui: &mut Ui) {
              ui.separator();
          }
          if macros.is_empty() {
@@ -2442,7 +2442,7 @@
          }
          for (n, desc, _) in macros.iter().take(30) {
              let r = ui.add(egui::Button::new(n.as_str()).frame(false).min_size(vec2(200.0, 22.0)));
-@@ -85,7 +86,7 @@
+@@ -85,7 +86,7 @@ pub(super) fn automate(app: &mut SheetApp, ui: &mut Ui) {
      if __k.clicked() {
          app.open_dialog("journal", json!({}));
      }
@@ -2451,17 +2451,19 @@
      control_keytip(app, ui, &__k, "checkForUpdates");
      if __k.clicked() {
          app.run_or_alert("app.checkForUpdates", json!({}));
+diff --git a/crates/ui-egui/src/ribbon/contextual.rs b/crates/ui-egui/src/ribbon/contextual.rs
+index 89e3eb3..af8d4cc 100644
 --- a/crates/ui-egui/src/ribbon/contextual.rs
 +++ b/crates/ui-egui/src/ribbon/contextual.rs
-@@ -4,6 +4,7 @@
-
+@@ -4,6 +4,7 @@ use super::{Color32, Icon, Sense, SheetApp, Stroke, StrokeKind, Tokens, Ui, big_
+ 
  /// Draws the Table Design tab: rename, resize, remove duplicates, convert to range, slicer, table options and the style strip.
  pub(super) fn table_design(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let Some((tname, header, totals, banded, banded_c, first, last, filter, style)) = app.session.active().and_then(|d| {
          let sh = d.wb.active()?;
          let t = sh.table_at(d.selection.active)?;
-@@ -20,7 +21,7 @@
+@@ -20,7 +21,7 @@ pub(super) fn table_design(app: &mut SheetApp, ui: &mut Ui) {
              act(app, "table.rename", json!({"table": tname, "name": name}));
          }
      });
@@ -2470,15 +2472,15 @@
      control_keytip(app, ui, &__k, "dialog:tableResize");
      if __k.clicked() {
          app.open_dialog("tableResize", json!({}));
-@@ -75,6 +76,7 @@
+@@ -75,6 +76,7 @@ const RIBBON_TABLE_STYLES: [&str; 7] =
      ["TableStyleLight1", "TableStyleLight2", "TableStyleLight3", "TableStyleLight4", "TableStyleLight5", "TableStyleLight6", "TableStyleLight7"];
-
+ 
  fn table_style_strip(app: &mut SheetApp, ui: &mut Ui, tname: &str, current: &str) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
      ui.add_space(12.0);
      ui.horizontal(|ui| {
-@@ -102,13 +104,14 @@
+@@ -102,13 +104,14 @@ fn table_style_strip(app: &mut SheetApp, ui: &mut Ui, tname: &str, current: &str
          if let Some(name) = clicked {
              act(app, "table.style", json!({"table": tname, "style": name}));
          }
@@ -2488,13 +2490,13 @@
          egui::Popup::menu(&more).show(|ui| table_gallery(app, ui, "table.style"));
      });
  }
-
+ 
  pub(super) fn chart_design(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let Some(id) = app.selected_chart() else { return };
      let ae = big_button(ui, Icon::Chart, "Add Chart\nElement", "Add Chart Element", true);
      for sequence in keytip_table::group_extension(app.keytips.prefix().unwrap_or_default(), &["chart.set"]) {
-@@ -126,9 +129,9 @@
+@@ -126,9 +129,9 @@ pub(super) fn chart_design(app: &mut SheetApp, ui: &mut Ui) {
                  ("-", "", json!(null)),
                  ("Data Labels: Show", "chart.set", json!({"chart": id, "dataLabels": true})),
                  ("Data Labels: None", "chart.set", json!({"chart": id, "dataLabels": false})),
@@ -2507,17 +2509,19 @@
                  ("Gridlines: Show", "chart.set", json!({"chart": id, "gridlines": true})),
                  ("Gridlines: None", "chart.set", json!({"chart": id, "gridlines": false})),
              ],
+diff --git a/crates/ui-egui/src/ribbon/data.rs b/crates/ui-egui/src/ribbon/data.rs
+index 1cecdb2..d8f25f9 100644
 --- a/crates/ui-egui/src/ribbon/data.rs
 +++ b/crates/ui-egui/src/ribbon/data.rs
-@@ -2,6 +2,7 @@
+@@ -2,6 +2,7 @@ use super::controls::{act, control_keytip, keytip, menu_items, sep};
  use super::{Icon, SheetApp, Ui, big_button, json, keytip_table, small_button};
-
+ 
  pub(super) fn data(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let gd = big_button(ui, Icon::Folder, "Get Data\n(Text/CSV)", "Import a text or CSV file", false);
      control_keytip(app, ui, &gd, "data.getData");
      if gd.clicked() {
-@@ -41,7 +42,7 @@
+@@ -41,7 +42,7 @@ pub(super) fn data(app: &mut SheetApp, ui: &mut Ui) {
          if __k.clicked() {
              act(app, "data.reapply", json!({}));
          }
@@ -2526,7 +2530,7 @@
          control_keytip(app, ui, &__k, "dialog:advancedFilter");
          if __k.clicked() {
              app.open_dialog("advancedFilter", json!({}));
-@@ -124,7 +125,7 @@
+@@ -124,7 +125,7 @@ pub(super) fn data(app: &mut SheetApp, ui: &mut Ui) {
          if small_button(ui, Icon::Minus, "Hide Detail", "Hide Detail", false).clicked() {
              act(app, "data.hideDetail", json!({}));
          }
@@ -2535,17 +2539,19 @@
              app.open_dialog("outlineSettings", json!({}));
          }
      });
+diff --git a/crates/ui-egui/src/ribbon/home.rs b/crates/ui-egui/src/ribbon/home.rs
+index c9c8a49..d0edee5 100644
 --- a/crates/ui-egui/src/ribbon/home.rs
 +++ b/crates/ui-egui/src/ribbon/home.rs
-@@ -25,6 +25,7 @@
-
+@@ -25,6 +25,7 @@ const ACCOUNTING_SYMBOLS: &[(&str, &str)] = &[
+ 
  /// Draws the Home tab: clipboard/paste menu, font, alignment, number, style, cell and editing commands with keytips.
  pub(super) fn home(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
      let st = active_style(app);
      // Clipboard
-@@ -92,7 +93,7 @@
+@@ -92,7 +93,7 @@ pub(super) fn home(app: &mut SheetApp, ui: &mut Ui) {
          }
          let fp_on = app.session.format_painter.is_some();
          let fp = toggle_button(ui, Icon::Brush, fp_on, "Format Painter (double-click to keep it on)");
@@ -2554,7 +2560,7 @@
          control_keytip(app, ui, &fp, "edit.formatPainter");
          if fp.double_clicked() {
              act(app, "edit.formatPainter", json!({"sticky": true}));
-@@ -607,6 +608,7 @@
+@@ -608,6 +609,7 @@ pub const FONTS: &[&str] = &[
  /// Excel's size box: type a size and press Enter to apply exactly that number (the command refuses
  /// sizes outside 1 to 409), Escape or clicking away reverts; the arrow opens the standard sizes.
  fn size_combo(app: &mut SheetApp, ui: &mut Ui, st: &Style) {
@@ -2562,7 +2568,7 @@
      let t = Tokens::get(ui.ctx());
      let size = st.font.size;
      let current = if size.fract() == 0.0 { format!("{}", size as i32) } else { format!("{size}") };
-@@ -657,12 +659,12 @@
+@@ -658,12 +660,12 @@ fn size_combo(app: &mut SheetApp, ui: &mut Ui, st: &Style) {
          ui.data_mut(|d| d.remove::<String>(draft));
      }
      let mut arrow_ui = ui.new_child(egui::UiBuilder::new().max_rect(arrow_rect));
@@ -2577,18 +2583,20 @@
      let sizes = [8.0, 9.0, 10.0, 11.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 36.0, 48.0, 72.0];
      let labels: Vec<String> = sizes.iter().map(|s| format!("{}", *s as i32)).collect();
      let items: Vec<(&str, String)> = labels.iter().map(|s| (s.as_str(), s.clone())).collect();
+diff --git a/crates/ui-egui/src/ribbon/insert.rs b/crates/ui-egui/src/ribbon/insert.rs
+index d1f21af..f5f64c2 100644
 --- a/crates/ui-egui/src/ribbon/insert.rs
 +++ b/crates/ui-egui/src/ribbon/insert.rs
-@@ -5,6 +5,7 @@
-
+@@ -5,6 +5,7 @@ use super::{
+ 
  /// Draws the Insert tab: PivotTable, Table, Pictures, Shapes, Icons, charts, slicer, sparklines, form controls (button, slider, spin button), checkbox, links, comments, text box, header/footer and symbols.
  pub(super) fn insert(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let __k = big_button(ui, Icon::PivotTable, "PivotTable", "PivotTable", false);
      control_keytip(app, ui, &__k, "insert.pivotTable");
      if __k.clicked() {
-@@ -98,7 +99,7 @@
-                         ("Stacked Line", "line", "stacked"),
+@@ -100,7 +101,7 @@ pub(super) fn insert(app: &mut SheetApp, ui: &mut Ui) {
+                         ("100% Stacked Line with Markers", "line", "stacked100Markers"),
                          ("Area", "area", ""),
                          ("Stacked Area", "area", "stacked"),
 -                        ("100% Stacked Area", "area", "stacked100"),
@@ -2596,7 +2604,7 @@
                      ],
                  ),
                  (Icon::ChartPie, "Pie or Doughnut", "insert.chart.pie", vec![("Pie", "pie", ""), ("Doughnut", "doughnut", "")]),
-@@ -173,9 +174,9 @@
+@@ -175,9 +176,9 @@ pub(super) fn insert(app: &mut SheetApp, ui: &mut Ui) {
      let placing = app.grid.placing;
      ui.vertical(|ui| {
          for (icon, kind, label, tip, id) in [
@@ -2609,7 +2617,7 @@
          ] {
              let on = placing == Some(kind);
              let r = small_toggle_button(ui, icon, label, tip, on);
-@@ -192,7 +193,7 @@
+@@ -194,7 +195,7 @@ pub(super) fn insert(app: &mut SheetApp, ui: &mut Ui) {
          act(app, "insert.checkbox", json!({}));
      }
      sep(ui);
@@ -2618,7 +2626,7 @@
      control_keytip(app, ui, &__k, "dialog:insertLink");
      if __k.clicked() {
          app.open_dialog("insertLink", json!({}));
-@@ -216,7 +217,7 @@
+@@ -224,7 +225,7 @@ pub(super) fn insert(app: &mut SheetApp, ui: &mut Ui) {
      }
      // Symbols: Equation, then Symbol.
      sep(ui);
@@ -2627,7 +2635,7 @@
      control_keytip(app, ui, &eq, "dialog:equation");
      if eq.clicked() {
          app.open_dialog("equation", json!({}));
-@@ -245,7 +246,7 @@
+@@ -253,7 +254,7 @@ pub(super) fn insert(app: &mut SheetApp, ui: &mut Ui) {
                  "✓", "★", "½", "¼",
              ] {
                  // No bundled face has ✓: the button paints a code-drawn check instead of a tofu box.
@@ -2636,17 +2644,19 @@
                      act(app, "insert.symbol", json!({"char": ch}));
                  }
              }
+diff --git a/crates/ui-egui/src/ribbon/page_layout.rs b/crates/ui-egui/src/ribbon/page_layout.rs
+index c0f5230..9e03c34 100644
 --- a/crates/ui-egui/src/ribbon/page_layout.rs
 +++ b/crates/ui-egui/src/ribbon/page_layout.rs
-@@ -2,6 +2,7 @@
+@@ -2,6 +2,7 @@ use super::controls::{act, anchor_keytip, checkbox_on, control_keytip, invoke, k
  use super::{Color32, Icon, Sense, SheetApp, Tokens, Ui, big_button, json, keytip_table, vec2};
-
+ 
  pub(super) fn page_layout(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let th = big_button(ui, Icon::Theme, "Themes", "Themes", true);
      anchor_keytip(app, ui, &th, &["pageLayout.theme"]);
      egui::Popup::menu(&th).show(|ui| {
-@@ -62,12 +63,12 @@
+@@ -62,12 +63,12 @@ pub(super) fn page_layout(app: &mut SheetApp, ui: &mut Ui) {
              "B4",
              "B5",
              "B6",
@@ -2665,7 +2675,7 @@
              "B4 (ISO)",
              "B5 (ISO)",
              "B6 (ISO)",
-@@ -95,7 +96,7 @@
+@@ -95,7 +96,7 @@ pub(super) fn page_layout(app: &mut SheetApp, ui: &mut Ui) {
              app,
              ui,
              &[
@@ -2674,17 +2684,19 @@
                  ("Remove Page Break", "pageLayout.breaks", json!({"remove": true})),
                  ("Reset All Page Breaks", "pageLayout.breaks", json!({"reset": true})),
              ],
+diff --git a/crates/ui-egui/src/ribbon/view.rs b/crates/ui-egui/src/ribbon/view.rs
+index e803d11..c5798b0 100644
 --- a/crates/ui-egui/src/ribbon/view.rs
 +++ b/crates/ui-egui/src/ribbon/view.rs
-@@ -3,6 +3,7 @@
-
+@@ -3,6 +3,7 @@ use super::{Icon, Rect, SheetApp, Tokens, Ui, big_button, json, keytip_table, po
+ 
  /// Draws the View tab: view modes, ruler/gridlines/formula-bar/headings toggles, zoom, freeze panes, theme, animations, interface size and language.
  pub(super) fn view(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
      let _ = t;
      for (icon, label, cmd) in [
-@@ -70,12 +71,12 @@
+@@ -70,12 +71,12 @@ pub(super) fn view(app: &mut SheetApp, ui: &mut Ui) {
          act(app, "view.zoomToSelection", json!({"viewWidth": r.width(), "viewHeight": r.height()}));
      }
      sep(ui);
@@ -2699,7 +2711,7 @@
      control_keytip(app, ui, &__k, "view.arrangeAll");
      if __k.clicked() {
          app.open_dialog("arrangeAll", json!({}));
-@@ -166,8 +167,9 @@
+@@ -166,8 +167,9 @@ pub(super) fn view(app: &mut SheetApp, ui: &mut Ui) {
  /// View › Switch Windows: the open workbooks, the active one checked and unsaved ones marked;
  /// choosing one brings it forward.
  fn switch_windows(app: &mut SheetApp, ui: &mut Ui) {
@@ -2711,68 +2723,20 @@
      control_keytip(app, ui, &anchor, "view.switchWindows");
      let forced = std::mem::take(&mut app.open_switch_windows) | invoke(app, "view.switchWindows");
      egui::Popup::menu(&anchor).open_memory(popup_command(forced, anchor.clicked())).show(|ui| {
---- a/crates/ui-egui/src/ribbon.rs
-+++ b/crates/ui-egui/src/ribbon.rs
-@@ -205,6 +205,7 @@
- /// When the tab's groups are wider than the card, arrows at its edges scroll them (horizontal wheel or
- /// trackpad input over the card still does too).
- fn scroll_arrows(ui: &mut Ui, t: &Tokens, tab: &str, scroll: egui::scroll_area::ScrollAreaOutput<()>) {
-+    let studio_language = crate::i18n::current(ui.ctx());
-     let inner = scroll.inner_rect;
-     let max = (scroll.content_size.x - inner.width()).max(0.0);
-     let overflow = RibbonOverflow {
-@@ -233,9 +234,9 @@
-         ui.painter().rect_filled(r, 4.0, if resp.hovered() { t.hover } else { t.ribbon });
-         ui.painter().rect_stroke(r, 4.0, Stroke::new(1.0, t.ribbon_border), StrokeKind::Inside);
-         icons::paint(ui.painter(), Rect::from_center_size(r.center(), vec2(14.0, 14.0)), if left { Icon::Left } else { Icon::Right }, t.text);
--        let name = if left { "Scroll ribbon left" } else { "Scroll ribbon right" };
-+        let name = if left { studio_language.tr("Scroll ribbon left") } else { studio_language.tr("Scroll ribbon right") };
-         resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name));
--        if resp.on_hover_text(crate::i18n::current(ui.ctx()).tr(name)).clicked() {
-+        if resp.on_hover_text(studio_language.tr(name)).clicked() {
-             target = Some(if left { overflow.offset - step } else { overflow.offset + step });
-         }
-     }
+diff --git a/crates/ui-egui/src/tabs.rs b/crates/ui-egui/src/tabs.rs
+index 2c2572b..7a27d7b 100644
 --- a/crates/ui-egui/src/tabs.rs
 +++ b/crates/ui-egui/src/tabs.rs
-@@ -345,6 +345,7 @@
-
+@@ -401,6 +401,7 @@ fn fitting_statistics(widths: &[f32], room: f32, gap: f32) -> usize {
+ 
  /// Draws status mode/messages, zoom controls/view-mode buttons and selection statistics.
  pub fn status_bar(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
      let t = Tokens::get(ui.ctx());
      egui::Panel::bottom("status_bar").exact_size(26.0).frame(egui::Frame::NONE.fill(t.status_bar).inner_margin(egui::Margin::symmetric(12, 0))).show(
          ui,
-@@ -378,8 +379,8 @@
-                         ui.add_space(12.0);
-                         // Only a loop on the active sheet is named, so the address needs no sheet.
-                         let label = match d.calc.circular.iter().find(|(si, _)| *si == d.wb.active_sheet()) {
--                            Some((_, c)) => format!("Circular References: {}", c.a1()),
--                            None => "Circular References".to_owned(),
-+                            Some((_, c)) => if studio_language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Circular References: {}", &[("0", format!("{}", c.a1()))]) } else { format!("Circular References: {}", c.a1()) },
-+                            None => studio_language.tr("Circular References").to_owned(),
-                         };
-                         text(ui, egui::RichText::new(label).font(theme::ui_font(12.5)).color(t.danger));
-                     }
-@@ -487,13 +488,13 @@
-         parts.push(format!("Count: {}", st.count));
-     }
-     if on.numerical_count && st.count > 0 {
--        parts.push(format!("Numerical Count: {}", st.numeric));
-+        parts.push(if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Numerical Count: {}", &[("0", format!("{}", st.numeric))]) } else { format!("Numerical Count: {}", st.numeric) });
-     }
-     if on.minimum && st.numeric > 0 {
--        parts.push(format!("Minimum: {}", fmt(st.min)));
-+        parts.push(if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Minimum: {}", &[("0", format!("{}", fmt(st.min)))]) } else { format!("Minimum: {}", fmt(st.min)) });
-     }
-     if on.maximum && st.numeric > 0 {
--        parts.push(format!("Maximum: {}", fmt(st.max)));
-+        parts.push(if app.ui.language == crate::i18n::Language::ZhHant { crate::i18n::format_traditional("Maximum: {}", &[("0", format!("{}", fmt(st.max)))]) } else { format!("Maximum: {}", fmt(st.max)) });
-     }
-     if on.sum && st.numeric > 0 {
-         parts.push(format!("Sum: {}", fmt(st.sum)));
-@@ -503,14 +504,15 @@
-
+@@ -578,14 +579,15 @@ pub(crate) fn selection_statistics(app: &SheetApp) -> Vec<String> {
+ 
  /// The status bar's context menu: a check item for each statistic, each one running `view.statusBar`.
  fn status_bar_menu(app: &mut SheetApp, ui: &mut Ui) {
 +    let studio_language = crate::i18n::current(ui.ctx());
