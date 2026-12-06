@@ -10,9 +10,9 @@
     "plugin_version": "0.8.5"
   },
   "gridcraft": {
-    "tag": "v0.19.1",
-    "commit": "476448d7d9f3a5f8e93fcf7d98b47fd52293fe7f",
-    "plugin_version": "0.9.4"
+    "tag": "v0.20.0",
+    "commit": "fc9fd456b70041e7beced6d295085b83349c3ea3",
+    "plugin_version": "0.9.5"
   },
   "pdfcraft": {
     "tag": "v0.21.1",
