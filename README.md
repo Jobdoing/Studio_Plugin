@@ -17,6 +17,7 @@ Studio5(vibe-coding 平台)的第一方外掛集合。名稱標「(Sample)」的
 | [`real-estate/`](real-estate/) | 實價登錄(sample) | 免 key 公開 HTTP 查詢、條件查詢、成交卡片、伺服器分頁、單筆開啟 Google Maps | ToEstate 整理自內政部實價登錄 |
 | [`site-diorama/`](site-diorama/) | 立體工地 | 可修改的 3D 工地、動畫控制、案場摘要與明細；日誌固定 2026/06/01 | 客戶 Studio 的改善單、日誌與查驗 curated tables；不附客戶資料 |
 | [`jobsite-toolbox/`](jobsite-toolbox/) | 工地百寶箱 | 32 項公制工地計算工具（手機 21 項），方塊首頁與個人排序 | 公開原廠手冊、原廠計算器實測、《建築物混凝土結構設計規範》112 年版與幾何公式；來源標在各工具畫面 |
+| [`memos/`](memos/) | 隨手記 | `studio.records.*` 雙可見度（案場公開／案場個人）、工地範本、`studio.blob` 附件、`studio.draft`、`studio.kit.calendar`、純 DOM 排版與衝突處理 | 使用者自建筆記與附件（無自建後端） |
 
 ## 授權
 

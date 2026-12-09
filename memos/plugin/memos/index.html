@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隨手記</title>
+  <link rel="stylesheet" href="/studio-kit.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="memos">
+    <header class="page-header">
+      <div class="header-copy">
+        <p class="eyebrow" data-copy="eyebrow"></p>
+        <h1 data-copy="title"></h1>
+        <p class="intro" data-copy="intro"></p>
+        <p id="project-badge" class="muted"></p>
+      </div>
+      <div class="header-actions">
+        <button id="export-visible" class="kit-button kit-button--secondary" type="button" data-copy="exportVisible"></button>
+      </div>
+    </header>
+
+    <div class="nav-bars">
+      <div class="kit-tabs" role="tablist" aria-label="筆記範圍">
+        <button id="scope-project" type="button" role="tab" aria-controls="memo-list" aria-selected="true" data-scope="project" data-copy="scopeProject"></button>
+        <button id="scope-user" type="button" role="tab" aria-controls="memo-list" aria-selected="false" data-scope="user" data-copy="scopeUser"></button>
+      </div>
+      <div class="kit-tabs" role="tablist" aria-label="筆記狀態">
+        <button id="view-active" type="button" role="tab" aria-controls="memo-list" aria-selected="true" data-view="active" data-copy="viewActive"></button>
+        <button id="view-archived" type="button" role="tab" aria-controls="memo-list" aria-selected="false" data-view="archived" data-copy="viewArchived"></button>
+        <button id="view-trash" type="button" role="tab" aria-controls="memo-list" aria-selected="false" data-view="trash" data-copy="viewTrash"></button>
+      </div>
+    </div>
+
+    <div id="status" class="kit-callout status-banner" role="status" aria-live="polite" hidden></div>
+    <div id="project-guard" class="kit-callout" data-status="warning" role="status" hidden></div>
+
+    <div class="workspace-grid">
+      <div class="main-column">
+        <section id="composer-section" class="kit-card composer-card" aria-labelledby="composer-heading">
+          <h2 id="composer-heading" class="kit-sr-only" data-copy="composerTitle"></h2>
+          <div class="kit-field">
+            <label for="composer-input" class="kit-sr-only" data-copy="composerLabel"></label>
+            <textarea id="composer-input" rows="4" maxlength="20000" autocomplete="off"></textarea>
+          </div>
+          <div class="composer-tools">
+            <div class="quick-insert">
+              <button id="insert-task" class="kit-chip" type="button" data-copy="quickTask"></button>
+              <button id="insert-rfi" class="kit-chip" type="button" data-copy="quickRfi"></button>
+              <button id="insert-contact" class="kit-chip" type="button" data-copy="quickContact"></button>
+              <button id="insert-schedule" class="kit-chip" type="button" data-copy="quickSchedule"></button>
+              <button id="insert-site" class="kit-chip" type="button" data-copy="quickSite"></button>
+              <button id="insert-tag" class="kit-chip" type="button" data-copy="quickTag"></button>
+            </div>
+            <span id="draft-indicator" class="muted"></span>
+          </div>
+          <div id="composer-attachments" class="pending-attachments" hidden></div>
+          <div class="kit-file-row">
+            <label class="kit-button kit-button--secondary kit-file-row-button" for="composer-files" data-copy="addFiles"></label>
+            <input id="composer-files" class="kit-sr-only" type="file" multiple>
+            <span class="kit-file-row-hint" data-copy="addFilesHint"></span>
+          </div>
+          <p id="visibility-hint" class="visibility-hint"></p>
+          <div class="composer-footer">
+            <span id="char-count" class="muted">0 / 20000</span>
+            <div class="composer-actions">
+              <button id="clear-draft" class="kit-button kit-button--secondary" type="button" data-copy="clearDraft"></button>
+              <button id="submit-memo" class="kit-button" type="button" data-copy="submitMemo"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="filter-bar" aria-label="搜尋與篩選">
+          <div class="search-row">
+            <div class="kit-field search-field">
+              <label for="search-input" class="kit-sr-only" data-copy="searchLabel"></label>
+              <input id="search-input" type="search" autocomplete="off">
+            </div>
+            <button id="filter-tasks" class="kit-chip" type="button" aria-pressed="false" data-copy="onlyTasks"></button>
+            <button id="clear-filters" class="kit-button kit-button--link" type="button" data-copy="clearFilters" hidden></button>
+          </div>
+          <div id="active-filters" class="active-filters" hidden></div>
+        </section>
+
+        <section aria-label="筆記列表">
+          <div id="memo-list" class="memo-list"></div>
+        </section>
+      </div>
+
+      <aside class="sidebar-column" aria-label="側欄篩選">
+        <details id="sidebar-drawer" class="sidebar-drawer" open>
+          <summary class="sidebar-summary" data-copy="sidebarToggle"></summary>
+          <div class="sidebar-stack">
+            <section class="kit-card sidebar-card" aria-labelledby="stats-heading">
+              <h2 id="stats-heading" data-copy="statsTitle"></h2>
+              <dl class="kit-stats stats-grid">
+                <div class="kit-stat"><dt data-copy="statMemos"></dt><dd id="stat-memos">0</dd></div>
+                <div class="kit-stat"><dt data-copy="statTasks"></dt><dd id="stat-tasks">0/0</dd></div>
+                <div class="kit-stat"><dt data-copy="statTags"></dt><dd id="stat-tags">0</dd></div>
+              </dl>
+            </section>
+
+            <section class="kit-card sidebar-card" aria-labelledby="calendar-heading">
+              <div class="sidebar-card-head">
+                <h2 id="calendar-heading" data-copy="calendarTitle"></h2>
+                <button id="clear-date" class="kit-button kit-button--link" type="button" data-copy="clearDate" hidden></button>
+              </div>
+              <div id="calendar-host" class="calendar-host"></div>
+            </section>
+
+            <section class="kit-card sidebar-card" aria-labelledby="tags-heading">
+              <h2 id="tags-heading" data-copy="tagsTitle"></h2>
+              <div id="tag-list" class="tag-list"></div>
+            </section>
+          </div>
+        </details>
+      </aside>
+    </div>
+
+    <dialog id="image-dialog" class="kit-dialog image-dialog">
+      <div class="kit-dialog-header">
+        <div class="kit-dialog-heading">
+          <span class="kit-dialog-eyebrow" data-copy="dialogEyebrow"></span>
+          <h2 id="dialog-image-title"></h2>
+        </div>
+        <button id="dialog-close-x" type="button" class="kit-dialog-close" aria-label="關閉">×</button>
+      </div>
+      <div class="kit-dialog-body">
+        <img id="dialog-image" class="lightbox-image" alt="">
+      </div>
+      <div class="kit-dialog-actions">
+        <button id="dialog-download" type="button" class="kit-button kit-button--secondary" data-copy="dialogDownload"></button>
+        <button id="dialog-close-btn" type="button" class="kit-button" data-copy="dialogClose"></button>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="/studio-plugin.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

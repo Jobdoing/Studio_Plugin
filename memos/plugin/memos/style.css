@@ -1,0 +1,483 @@
+.memos {
+  padding: var(--space-5);
+  color: var(--ink);
+  max-width: 78rem;
+  margin-inline: auto;
+}
+
+.memos .page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.memos .header-copy {
+  min-width: 0;
+}
+
+.memos .eyebrow {
+  color: var(--brand);
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-1);
+}
+
+.memos .header-copy h1 {
+  margin: 0;
+}
+
+.memos .intro {
+  margin: var(--space-2) 0 var(--space-1);
+  color: var(--muted);
+}
+
+.memos .muted {
+  color: var(--muted);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.memos .header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.memos .nav-bars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.memos .status-banner {
+  margin-bottom: var(--space-4);
+}
+
+.memos .workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.5rem;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.memos .main-column,
+.memos .sidebar-column {
+  min-width: 0;
+}
+
+.memos .composer-card {
+  margin-bottom: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.memos .composer-card textarea,
+.memos .edit-panel textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.memos .composer-tools,
+.memos .composer-footer,
+.memos .search-row,
+.memos .sidebar-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.memos .quick-insert,
+.memos .composer-actions,
+.memos .active-filters,
+.memos .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.memos .pending-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.memos .pending-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius);
+  background: var(--paper-soft);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.memos .pending-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-sm);
+}
+
+.memos .pending-chip-remove {
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  cursor: pointer;
+  padding: 0 var(--space-1);
+  font-size: var(--text-md);
+}
+
+.memos .visibility-hint {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--paper-soft);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.memos .visibility-hint[data-visibility="public"] {
+  background: var(--info-soft);
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.memos .filter-bar {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.memos .search-field {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.memos .memo-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.memos .memo-card {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.memos .memo-card.is-pinned {
+  border-color: var(--brand);
+}
+
+.memos .memo-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.memos .memo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.memos .memo-serial-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.memos .memo-serial-link:hover {
+  text-decoration: underline;
+}
+
+.memos .memo-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.memos .memo-action-btn {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: var(--text-xs);
+}
+
+.memos .memo-action-btn:hover:not(:disabled) {
+  background: var(--paper-soft);
+}
+
+.memos .memo-action-btn--danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.memos .memo-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.memos .memo-body {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.memos .memo-paragraph,
+.memos .memo-heading,
+.memos .memo-quote,
+.memos .memo-list {
+  margin: 0;
+}
+
+.memos .memo-heading {
+  font-size: var(--text-lg);
+}
+
+.memos .memo-quote {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--line-control);
+  color: var(--muted);
+}
+
+.memos .memo-list {
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.memos .memo-task-list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.memos .memo-task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.memos .memo-task-checkbox {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.memos .memo-task-label {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.memos .memo-task-item.is-done .memo-task-label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.memos .memo-inline-code {
+  padding: 0.08rem var(--space-1);
+  border-radius: var(--radius);
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-sm);
+}
+
+.memos .memo-code-block {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-sm);
+}
+
+.memos .memo-link {
+  color: var(--brand);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.memos .memo-tag-inline {
+  border: 0;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  color: var(--brand);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+
+.memos .memo-tag-inline:hover {
+  background: var(--info-soft);
+}
+
+.memos .memo-attachments {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.memos .attachment-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.memos .attachment-image-btn {
+  padding: 0;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius);
+  background: var(--paper-soft);
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+
+.memos .attachment-thumb {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  object-fit: cover;
+}
+
+.memos .attachment-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.memos .attachment-file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius);
+  background: var(--paper-soft);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  max-width: 100%;
+}
+
+.memos .attachment-file-btn:hover {
+  background: var(--paper);
+}
+
+.memos .edit-panel {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.memos .edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.memos .sidebar-drawer {
+  border: 0;
+}
+
+.memos .sidebar-summary {
+  display: none;
+  cursor: pointer;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+
+.memos .sidebar-stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.memos .sidebar-card {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.memos .sidebar-card h2 {
+  margin: 0;
+}
+
+.memos .stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.memos .calendar-host {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.memos .image-dialog {
+  max-width: min(48rem, 94%);
+}
+
+.memos .lightbox-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 40rem) {
+  .memos {
+    padding: var(--space-3);
+  }
+
+  .memos .page-header {
+    flex-direction: column;
+  }
+
+  .memos .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .memos .sidebar-column {
+    order: -1;
+  }
+
+  .memos .sidebar-summary {
+    display: list-item;
+  }
+
+  .memos .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
